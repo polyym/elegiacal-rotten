@@ -14,7 +14,7 @@ const Footer = () => {
             </Link>
             <p className="text-[#b7b9b8] font-mono py-3 leading-relaxed">
             <Link 
-              href="https://github.com/polyym/elegiacal-rotten-copy"
+              href="https://github.com/polyym/elegiacal-rotten-new"
               target="_blank" 
               rel="noopener noreferrer">
               ©2024 by elegiacal & rotten;
