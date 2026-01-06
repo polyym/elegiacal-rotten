@@ -1,19 +1,23 @@
-import React from 'react';
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import { SITE_CONFIG } from '@/config/site';
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-export const metadata = {
-  title: 'About | elegiacal & rotten',
-  description: 'A place where people can poetically express themselves. elegiacal & rotten',
-  icons:{
-    icon:['/favicon.ico']
-  }
-}
-const Layout: React.FC<LayoutProps> = ({ children }) => {
-  return (
-    <div>{children}</div>
-  );
-}
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'Learn about elegiacal & rotten - a creative space for poetic expression and storytelling.',
+  openGraph: {
+    title: `About | ${SITE_CONFIG.name}`,
+    description:
+      'Learn about elegiacal & rotten - a creative space for poetic expression and storytelling.',
+    type: 'website',
+  },
+};
 
-export default Layout;
+export default function AboutLayout({
+  children,
+}: {
+  readonly children: ReactNode;
+}): ReactNode {
+  return children;
+}

@@ -1,64 +1,28 @@
-"use client";
-// pages/index.tsx
+'use client';
 
-import { Button } from "@/components/ui/button";
-import React, { useEffect, useState } from "react";
-import NavBottom from "@/components/secondNav";
-import {
-  ALLPost,
-  PoemPost,
-  PoemSeachPost,
-  Posts,
-  SearchPosts,
-} from "@/components/post";
-import Link from "next/link";
-import { useRef } from "react";
-import { motion } from "framer-motion";
-import Stories from "@/components/Stories";
-import { PostProps } from "@/types";
-import Head from "next/head";
-import { usePathname } from "next/navigation";
-import PostNavBottom from "@/components/postNavBar";
+import type { JSX } from 'react';
+import { useState, useRef } from 'react';
+import Link from 'next/link';
+import { motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import { PostNavigation } from '@/components/PostNavigation';
+import { RecentPosts, PoemList, PostList } from '@/components/PostList';
+import { SITE_CONFIG } from '@/config/site';
+import type { ContentItem } from '@/types/content';
 
-enum ContentType {
-  ALL = "ALL",
-  POEMS = "POEMS",
-  SHORT_STORIES = "SHORT_STORIES",
-}
-
-export default function Home() {
+export default function PoemsPage(): JSX.Element {
   const poemsRef = useRef<HTMLDivElement>(null);
-  const [contentType, setContentType] = useState<ContentType>(ContentType.ALL);
-  const [filteredPosts, setFilteredPosts] = useState<PostProps[]>([]);
-  const path = usePathname();
+  const [filteredPosts, setFilteredPosts] = useState<ContentItem[]>([]);
 
-  useEffect(() => {
-    // Extract the category from the URL pathname
-
-    const pathArray = (path || "").split("/");
-    const category = pathArray[
-      pathArray.length - 1
-    ].toUpperCase() as ContentType;
-
-    // Update the content type if it's a valid category
-    if (Object.values(ContentType).includes(category)) {
-      setContentType(category);
-    } else {
-      setContentType(ContentType.ALL);
-    }
-  }, [path]);
-
-  const scrollToPoems = () => {
-    poemsRef.current?.scrollIntoView({ behavior: "smooth" });
+  const scrollToPoems = (): void => {
+    poemsRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <main className="flex  min-h-screen flex-col ">
-      <Head>
-        <link rel="icon" href="/images/ellegiacally_rotten_favicon.ico" />
-      </Head>
-      <div
-        className="bg-cover h-[700px] w-full bg-center"
+    <main className="flex min-h-screen flex-col">
+      {/* Hero Section */}
+      <section
+        className="h-[700px] w-full bg-cover bg-center"
         style={{
           backgroundImage: "url('/images/home_1_ellegiacally_rotten.jpg')",
         }}
@@ -67,91 +31,88 @@ export default function Home() {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ ease: "easeInOut", duration: 0.5 }}
-          className="flex relative flex-col items-center bottom-0  w-full"
+          transition={{ ease: 'easeInOut', duration: 0.5 }}
+          className="relative bottom-0 flex w-full flex-col items-center"
         >
           <h1
-            style={{ fontFamily: "courier new" }}
-            className="text-[#dee5e3]  text-center text-3xl sm:text-7xl sm:tracking-[0.5rem]	  sm:leading-relaxed"
+            className="text-center text-3xl text-[#dee5e3] sm:text-7xl sm:leading-relaxed sm:tracking-[0.5rem]"
+            style={{ fontFamily: 'courier new' }}
           >
-            elegiacal & rotten
+            {SITE_CONFIG.name}
           </h1>
           <p
-            style={{ fontFamily: "Raleway" }}
-            className="text-[#dee5e3]  text-2xl "
+            className="text-2xl text-[#dee5e3]"
+            style={{ fontFamily: 'Raleway' }}
           >
-            Expression through words.
+            {SITE_CONFIG.tagline}
           </p>
         </motion.div>
+
         <motion.div
           initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1.5 }}
+          animate={{ y: 0, opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ ease: "easeInOut", duration: 1.5 }}
-          className="flex flex-row max-md:justify-center items-center md:mx-[13rem] mt-[15rem] gap-2"
+          transition={{ ease: 'easeInOut', duration: 1.5 }}
+          className="mt-[15rem] flex flex-row items-center gap-2 max-md:justify-center md:mx-[13rem]"
         >
           <Button
             variant="default"
             onClick={scrollToPoems}
-            className="rounded-none p-6 border-white hover:bg-[#898a8a]"
+            className="rounded-none border-white p-6 hover:bg-[#898a8a]"
           >
             Poems
           </Button>
-
           <Link
-            className="rounded-none p-[10px] bg-transparent border border-white hover:bg-white hover:text-black"
-            href={"/support"}
+            className="rounded-none border border-white bg-transparent p-[10px] transition-colors hover:bg-white hover:text-black"
+            href="/support"
           >
             Reach Out
           </Link>
         </motion.div>
-      </div>
-      <div
-        className="md:bg-right-bottom md:h-[800px] md:py-[70px] w-full bg-cover"
+      </section>
+
+      {/* Recent Posts Section */}
+      <section
+        className="w-full bg-cover md:h-[800px] md:bg-right-bottom md:py-[70px]"
         style={{
           backgroundImage: "url('/images/home_2_ellegiacally_rotten.jpg')",
         }}
       >
-        <div>
-          <div>
-            <ALLPost />
-          </div>
-        </div>
-      </div>
-      <div
+        <RecentPosts />
+      </section>
+
+      {/* Poems Section */}
+      <section
         ref={poemsRef}
-        className="flex  bg-cover flex-col bg-right-top  md:h-[2700px]  w-full"
+        className="flex w-full flex-col bg-cover bg-right-top md:h-[2700px]"
         style={{
           backgroundImage: "url('/images/home_3_ellegiacally_rotten.jpg')",
         }}
       >
-        <div className=" mx-auto flex justify-between">
-          <PostNavBottom setFilteredPosts={setFilteredPosts} />
+        <div className="mx-auto flex justify-between">
+          <PostNavigation setFilteredPosts={setFilteredPosts} />
         </div>
+
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ ease: "easeInOut", duration: 1.5 }}
+          transition={{ ease: 'easeInOut', duration: 1.5 }}
         >
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ ease: "easeInOut", duration: 1.5 }}
+            transition={{ ease: 'easeInOut', duration: 1.5 }}
           >
-            {filteredPosts?.length > 0 ? (
-              <>
-                <PoemSeachPost posts={filteredPosts} />
-              </>
+            {filteredPosts.length > 0 ? (
+              <PostList posts={filteredPosts} variant="poem" />
             ) : (
-              <>
-                <PoemPost />
-              </>
+              <PoemList />
             )}
           </motion.div>
         </motion.div>
-      </div>
+      </section>
     </main>
   );
 }

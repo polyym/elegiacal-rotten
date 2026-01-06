@@ -1,16 +1,23 @@
-import React from 'react';
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import { SITE_CONFIG } from '@/config/site';
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-export const metadata = {
-  title: 'Quote | elegiacal & rotten',
-  description: 'A place where people can poetically express themselves. elegiacal & rotten',
-}
-const Layout: React.FC<LayoutProps> = ({ children }) => {
-  return (
-    <div>{children}</div>
-  );
-}
+export const metadata: Metadata = {
+  title: 'Quote',
+  description:
+    'Inspiring quotes and reflections on perception, reality, and the human experience.',
+  openGraph: {
+    title: `Quote | ${SITE_CONFIG.name}`,
+    description:
+      'Inspiring quotes and reflections on perception, reality, and the human experience.',
+    type: 'website',
+  },
+};
 
-export default Layout;
+export default function QuoteLayout({
+  children,
+}: {
+  readonly children: ReactNode;
+}): ReactNode {
+  return children;
+}

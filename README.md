@@ -1,36 +1,144 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# elegiacal & rotten
+
+A poetry and short stories blog built with Next.js 16, featuring a dark aesthetic design for creative expression through words.
+
+## Tech Stack
+
+- **Framework**: Next.js 16.1.1 with App Router
+- **Language**: TypeScript 5.7 (strict mode)
+- **Styling**: Tailwind CSS 4.1
+- **UI Components**: shadcn/ui with Radix UI primitives
+- **Animations**: Framer Motion
+- **Runtime**: Node.js 22+
+
+## Features
+
+- Static site generation for optimal performance
+- SEO optimized with sitemap, robots.txt, and OpenGraph metadata
+- Dark mode support with system preference detection
+- Accessible design with skip links and ARIA labels
+- Contact form with email notifications
+- Responsive design for all devices
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 22.0.0 or higher
+- npm 10+
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Script                 | Description                  |
+| ---------------------- | ---------------------------- |
+| `npm run dev`          | Start development server     |
+| `npm run build`        | Create production build      |
+| `npm start`            | Start production server      |
+| `npm run lint`         | Run ESLint                   |
+| `npm run lint:fix`     | Fix ESLint errors            |
+| `npm run format`       | Format code with Prettier    |
+| `npm run format:check` | Check code formatting        |
+| `npm run typecheck`    | Run TypeScript type checking |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding Content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Content is managed through TypeScript files in `src/data/`:
 
-## Deploy on Vercel
+### Adding a Poem
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Edit `src/data/poems.ts`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+```typescript
+import { createContent } from './content-utils';
+
+const poemsInput = [
+  // Add your poem here
+  {
+    type: 'poem' as const,
+    title: 'Your Poem Title',
+    description: 'A brief description',
+    content: `Your poem content here...`,
+    publishedAt: '2024-01-15',
+    coverImageUrl: '/images/your-cover.jpg',
+  },
+  // ... existing poems
+];
+```
+
+### Adding a Short Story
+
+Edit `src/data/stories.ts`:
+
+```typescript
+import { createContent } from './content-utils';
+
+const storiesInput = [
+  // Add your story here
+  {
+    type: 'story' as const,
+    title: 'Your Story Title',
+    description: 'A brief description',
+    content: `Your story content here...`,
+    publishedAt: '2024-01-15',
+    coverImageUrl: '/images/your-cover.jpg',
+  },
+  // ... existing stories
+];
+```
+
+The `createContent` utility automatically generates IDs and calculates read times.
+
+## Project Structure
+
+```
+src/
+├── app/                 # Next.js App Router pages
+│   ├── api/            # API routes (email)
+│   ├── about/          # About page
+│   ├── poems/          # Poems listing page
+│   ├── post/[id]/      # Individual post pages
+│   ├── quote/          # Quote page
+│   ├── short-stories/  # Stories listing page
+│   └── support/        # Contact page
+├── components/         # React components
+│   └── ui/            # shadcn/ui components
+├── config/            # Site configuration
+├── data/              # Content (poems, stories)
+├── lib/               # Utility functions
+└── types/             # TypeScript type definitions
+```
+
+## Deployment
+
+The site is configured for deployment on Netlify. Simply connect your repository and deploy.
+
+For other platforms, ensure Node.js 22+ is available and run:
+
+```bash
+npm run build
+```
+
+## License
+
+Private project. All rights reserved.

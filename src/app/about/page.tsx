@@ -1,77 +1,74 @@
-// Import necessary modules and components
-"use client";
-import React from "react";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
-import Link from "next/link";
+'use client';
 
-const Page = () => {
+import type { JSX } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { motion } from 'framer-motion';
+import { SITE_CONFIG } from '@/config/site';
+
+export default function AboutPage(): JSX.Element {
   return (
     <main className="flex flex-col">
-      {/* Section 1 */}
-      <div className="md:h-[850px]  w-full relative">
-        <div className="flex flex-col md:flex-row mx-7 md:mx-[70px] justify-center">
-          {/* <div
-            className="w-full md:hidden md:w-1/2  max-md:justify-center max-md:items-center relative"
-            style={{
-              backgroundImage: "url('/images/about_1_ellegiacally_rotten.jpg')",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              width: "100%",
-              height: "990px", // Set a suitable height for mobile
-            }}
-          ></div> */}
-          <div className="hidden   md:w-1/2 h-auto md:flex">
+      {/* Section 1 - Hero */}
+      <section className="relative w-full md:h-[850px]">
+        <div className="mx-7 flex flex-col justify-center md:mx-[70px] md:flex-row">
+          {/* Desktop Image */}
+          <div className="hidden h-auto md:flex md:w-1/2">
             <Image
               src="/images/about_1_ellegiacally_rotten.jpg"
-              alt="about"
+              alt="About elegiacal & rotten"
               width={1450}
               height={1600}
               className="h-[104%]"
+              priority
             />
           </div>
 
+          {/* Content */}
           <div
-            className="flex flex-col    text-center bg-cover font-medium justify-center items-center max-md:text-center max-md:pb-[240px] md:py-16 w-full md:w-1/2"
+            className="flex w-full flex-col items-center justify-center bg-cover text-center font-medium max-md:pb-[240px] max-md:text-center md:w-1/2 md:py-16"
             style={{
-              fontFamily: "courier new",
+              fontFamily: 'courier new',
               backgroundImage: "url('/images/about_2_ellegiacally_rotten.jpg')",
-              backgroundSize: "cover",
+              backgroundSize: 'cover',
             }}
           >
-            <span className="flex text-[#dee5e3] justify-center items-cente md:mt-[90px]  text-3xl md:text-5xl tracking-[0.6rem] leading-relaxed">
+            <span className="flex items-center justify-center text-3xl leading-relaxed tracking-[0.6rem] text-[#dee5e3] md:mt-[90px] md:text-5xl">
               elegiacal
             </span>
-            <span className="text-[#dee5e3] justify-center items-center  text-3xl md:text-5xl tracking-[0.6rem]">
+            <span className="items-center justify-center text-3xl tracking-[0.6rem] text-[#dee5e3] md:text-5xl">
               &amp; rotten
             </span>
             <p
-              className="text-[#dee5e3] my-4 md:my-8  text-lg md:text-2xl"
-              style={{ fontFamily: "Raleway" }}
+              className="my-4 text-lg text-[#dee5e3] md:my-8 md:text-2xl"
+              style={{ fontFamily: 'Raleway' }}
             >
-              Expression through words.
+              {SITE_CONFIG.tagline}
             </p>
-            <motion.div
+
+            {/* Desktop Description */}
+            <motion.p
               initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1.5 }}
+              animate={{ y: 0, opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ ease: "easeInOut", duration: 1.5 }}
-              className="text-[#dee5e3] hidden md:block relative justify-center items-center leading-6 md:leading-8 mx-2 md:mx-10 text-sm md:text-[17px] text-center"
-              style={{ whiteSpace: "pre-line", fontFamily: "Raleway" }}
+              transition={{ ease: 'easeInOut', duration: 1.5 }}
+              className="relative mx-2 hidden items-center justify-center text-center text-sm leading-6 text-[#dee5e3] md:mx-10 md:block md:text-[17px] md:leading-8"
+              style={{ whiteSpace: 'pre-line', fontFamily: 'Raleway' }}
             >
               Living in this world has been difficult and brilliant at times.
               This is a <br /> platform where poets and all kinds of writers can
               come together <br />
-              and poetically express themselves. Hence, the existence of the{" "}
+              and poetically express themselves. Hence, the existence of the{' '}
               <br /> forum for all people. <br />
               Join the forum to post your own words. If you would like your
               <br /> words to be on the home page you can trigger a vote in the
               forum.
-            </motion.div>
-            <div
-              className="text-[#7d8180c8] md:hidden block relative  justify-center items-center text-center w-[300px] "
-              style={{ whiteSpace: "pre-line", fontFamily: "Raleway" }}
+            </motion.p>
+
+            {/* Mobile Description */}
+            <p
+              className="relative block w-[300px] items-center justify-center text-center text-[#7d8180c8] md:hidden"
+              style={{ whiteSpace: 'pre-line', fontFamily: 'Raleway' }}
             >
               Living in this world has been difficult and brilliant at times.
               This is a platform where poets and all kinds of writers can come
@@ -79,42 +76,43 @@ const Page = () => {
               of the forum for all people. Join the forum to post your own
               words. If you would like your words to be on the home page you can
               trigger a vote in the forum.
-            </div>
-            <div className="bg-transparent py-10 h-[120px] w-full"></div>
+            </p>
+            <div className="h-[120px] w-full bg-transparent py-10" />
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Section 2 */}
-      <div
-        className="flex bg-cover bg-right-top md:h-[1800px] w-full relative"
+      {/* Section 2 - Story */}
+      <section
+        className="relative flex w-full bg-cover bg-right-top md:h-[1800px]"
         style={{
           backgroundImage: "url('/images/about_3_ellegiacally_rotten.jpg')",
         }}
       >
-        <div className="flex flex-col w-full my-8 px-4 md:w-[900px] md:my-32 md:mx-auto gap-2">
+        <div className="my-8 flex w-full flex-col gap-2 px-4 md:mx-auto md:my-32 md:w-[900px]">
           <h2
-            className="text-[#dee5e3]  text-3xl md:text-5xl tracking-[0.2rem] line-height-[1.5rem] leading-relaxed"
-            style={{ fontFamily: "Raleway" }}
+            className="text-3xl leading-relaxed tracking-[0.2rem] text-[#dee5e3] md:text-5xl"
+            style={{ fontFamily: 'Raleway' }}
           >
             Who am I?
           </h2>
           <span
-            className="text-[#dee5e3] pt-3  text-lg md:text-2xl font-bold"
-            style={{ fontFamily: "courier new" }}
+            className="pt-3 text-lg font-bold text-[#dee5e3] md:text-2xl"
+            style={{ fontFamily: 'courier new' }}
           >
             Un transit nocturne
           </span>
+
           <motion.div
             initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1.5 }}
+            animate={{ y: 0, opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ ease: "easeInOut", duration: 1.5 }}
-            className="text-[#dee5e3]  my-4 md:my-7  sm:tracking-[0.1rem]  leading-6 md:leading-7 text-[24px] md:text-lg"
+            transition={{ ease: 'easeInOut', duration: 1.5 }}
+            className="my-4 text-[24px] leading-6 text-[#dee5e3] sm:tracking-[0.1rem] md:my-7 md:text-lg md:leading-7"
           >
             <span
               className="flex justify-center text-center"
-              style={{ fontFamily: "Raleway" }}
+              style={{ fontFamily: 'Raleway' }}
             >
               Le vol de 20h au départ de Marbella partira vers Barcelone. Une
               mère et son enfant se préparent pour le vol. Une fois qu&apos;ils
@@ -133,13 +131,12 @@ const Page = () => {
               La ténacité, une qualité merveilleuse chez une mère, supprime le
               blocage du tuyau. La mère explique à l&apos;enfant que le transit
               l&apos;achemine vers un autre avion. L&apos;enfant sourit et dit
-              que ce n&apos;est pas un problème. ​car la destination est la
-              même.
+              que ce n&apos;est pas un problème, car la destination est la même.
             </span>
 
             <span
-              className="flex pt-4 justify-center text-center"
-              style={{ fontFamily: "Raleway" }}
+              className="flex justify-center pt-4 text-center"
+              style={{ fontFamily: 'Raleway' }}
             >
               La mère se noie dans ses propres larmes, l&apos;enfant prend une
               serviette et retire les larmes de ses joues. L&apos;enfant lui
@@ -156,15 +153,16 @@ const Page = () => {
               voudrais pas
             </span>
             <span
-              className="text-center flex justify-center"
-              style={{ fontFamily: "Raleway" }}
+              className="flex justify-center text-center"
+              style={{ fontFamily: 'Raleway' }}
             >
               te voir saigner. »
             </span>
           </motion.div>
+
           <span
-            className="flex justify-center italic  text-center  sm:tracking-[0.1rem]  leading-6 md:leading-7 text-[24px] md:text-lg"
-            style={{ fontFamily: "Raleway" }}
+            className="flex justify-center text-center text-[24px] leading-6 italic sm:tracking-[0.1rem] md:text-lg md:leading-7"
+            style={{ fontFamily: 'Raleway' }}
           >
             Rien n&apos;est pire que de réaliser combien de pertes existent dans
             ce monde. Le bonheur n&apos;existe pas que par la façon dont nous
@@ -173,9 +171,10 @@ const Page = () => {
             heureuses et les personnes tristes est la façon dont on raisonne la
             vérité.
           </span>
+
           <span
-            className="flex pt-4 justify-center text-center  sm:tracking-[0.1rem]  leading-6 md:leading-7 text-[24px] md:text-lg"
-            style={{ fontFamily: "Raleway" }}
+            className="flex justify-center pt-4 text-center text-[24px] leading-6 sm:tracking-[0.1rem] md:text-lg md:leading-7"
+            style={{ fontFamily: 'Raleway' }}
           >
             Une fois dans l&apos;avion, l&apos;agent de bord rencontre la mère
             et, après la paperasse, explique le processus à l&apos;enfant.
@@ -191,8 +190,8 @@ const Page = () => {
           </span>
 
           <span
-            className="flex pt-4 justify-center text-center  sm:tracking-[0.1rem]  leading-6 md:leading-7 text-[24px] md:text-lg"
-            style={{ fontFamily: "Raleway" }}
+            className="flex justify-center pt-4 text-center text-[24px] leading-6 sm:tracking-[0.1rem] md:text-lg md:leading-7"
+            style={{ fontFamily: 'Raleway' }}
           >
             Sur le chemin du retour, le père ignore l&apos;enfant, il
             n&apos;explique pas et n&apos;éclate pas, rien. Il est évident que
@@ -200,33 +199,33 @@ const Page = () => {
             n&apos;est pas quelque chose que le père apprend jusqu&apos;à ce
             qu&apos;il soit trop tard.
           </span>
+
           <span
-            className="flex justify-center italic  text-center  sm:tracking-[0.1rem]  leading-6 md:leading-7 text-[24px] md:text-lg"
-            style={{ fontFamily: "Raleway" }}
+            className="flex justify-center text-center text-[24px] leading-6 italic sm:tracking-[0.1rem] md:text-lg md:leading-7"
+            style={{ fontFamily: 'Raleway' }}
           >
             Aucune approche poétique, rien, car pourquoi glamouriser le mode de
             livraison. Livraison pour ce que vous pouvez demander ? Livraison
             pour destruction. À qui l&apos;enfant peut-il s&apos;en prendre ?
           </span>
+
           <motion.div
             initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1.5 }}
+            animate={{ y: 0, opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ ease: "easeInOut", duration: 1.5 }}
+            transition={{ ease: 'easeInOut', duration: 1.5 }}
             className="my-[70px]"
           >
             <Link
-              className="rounded-none p-4 px-6 border-white bg-white text-black hover:bg-[#adaeae]"
-              href={"/"}
-              style={{ fontFamily: "Raleway", fontSize: "16px" }}
+              className="rounded-none border-white bg-white p-4 px-6 text-black transition-colors hover:bg-[#adaeae]"
+              href="/"
+              style={{ fontFamily: 'Raleway', fontSize: '16px' }}
             >
               words?
             </Link>
           </motion.div>
         </div>
-      </div>
+      </section>
     </main>
   );
-};
-
-export default Page;
+}

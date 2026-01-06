@@ -1,52 +1,70 @@
-"use client";
-import React, { useState } from "react";
-import { ModeToggle } from "./mode-toggle";
-import Image from "next/image";
-import { Metadata } from "next";
-import Link from "next/link";
-import { FolderClosedIcon, MenuIcon, User, X } from "lucide-react";
-import { navItems } from "@/config/site";
-import NavLink from "./NavLink";
-export const metadata: Metadata = {
-  title: "ellegiacally_rotten",
-  description: "elegiacally_rotten",
-};
+'use client';
 
-const Navbar = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+import type { JSX } from 'react';
+import { useState, useEffect } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Menu, X } from 'lucide-react';
+import { NAV_ITEMS, SITE_CONFIG } from '@/config/site';
+import { NavLink } from './NavLink';
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
+/**
+ * Main navigation bar component with responsive mobile menu.
+ */
+export function Navbar(): JSX.Element {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.classList.add('menu-open');
+    } else {
+      document.body.classList.remove('menu-open');
+    }
+    return () => {
+      document.body.classList.remove('menu-open');
+    };
+  }, [isMobileMenuOpen]);
+
+  const toggleMobileMenu = (): void => {
+    setIsMobileMenuOpen((prev) => !prev);
+  };
+
+  const closeMobileMenu = (): void => {
+    setIsMobileMenuOpen(false);
   };
 
   return (
-    <div className=" border-y-2 my-1 border-[#262626] items-center">
-      <div className=" border-y my-2 border-[#565555]">
-        <div className="hidden md:flex md:flex-col md:py-10 md:px-[60px] md:gap-2 ">
-          <div className="flex flex-row justify-start gap-3 items-center">
+    <nav className="my-1 border-y-2 border-[#262626]">
+      <div className="my-2 border-y border-[#565555]">
+        {/* Desktop Navigation */}
+        <div className="hidden md:flex md:flex-col md:gap-2 md:px-[60px] md:py-10">
+          <div className="flex flex-row items-center justify-start gap-3">
             <Link href="/">
-              <img
+              <Image
                 src="/images/ellegiacally_rotten_favicon.ico"
-                alt="Vercel Logo"
-                width={0}
-                height={0}
-                style={{ width: "45px", height: "45px" }}
+                alt={`${SITE_CONFIG.name} logo`}
+                width={45}
+                height={45}
+                className="h-[45px] w-[45px]"
               />
             </Link>
             <Link href="/">
               <h2
-                style={{ fontFamily: "courier new" }}
-                className="text-[#e0e3e2]  text-2xl tracking-[0.2rem]	 leading-relaxed"
+                className="text-2xl leading-relaxed tracking-[0.2rem] text-[#e0e3e2]"
+                style={{ fontFamily: 'courier new' }}
               >
-                elegiacal & rotten
+                {SITE_CONFIG.name}
               </h2>
             </Link>
           </div>
-          <div className="my-1 w-full  border-t-[0.2px] border-[#dee5e3]" />
-          <div className="flex flex-row justify-between gap-2 items-center">
+
+          <div className="my-1 w-full border-t-[0.2px] border-[#dee5e3]" />
+
+          <div className="flex flex-row items-center justify-between gap-2">
             <div className="space-x-4">
-              {navItems.map((item, index) => (
-                <NavLink key={index} href={item.link}>
+              {NAV_ITEMS.map((item) => (
+                <NavLink key={item.id} href={item.link}>
                   {item.label}
                 </NavLink>
               ))}
@@ -54,46 +72,53 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-      <div>
-        <div className="md:hidden">
-          <div className="flex justify-between items-center py-4 px-6">
-            <Link href="/">
-              <img
-                src="/images/ellegiacally_rotten_favicon.ico"
-                alt="Vercel Logo"
-                width={0}
-                height={0}
-                style={{ width: "45px", height: "45px" }}
-              />
-            </Link>
-            <button onClick={toggleMobileMenu}>
-              {/* Use an icon or any visual indicator for the mobile menu button */}
-              <div className="text-[#aaadac] hover:text-[#3f4139]">
-                <MenuIcon />
-              </div>
-            </button>
-          </div>
-          {isMobileMenuOpen && (
-            <div className="py-2 px-4 mobile-menu bg-[#181818] h-full  flex flex-col items-center">
-              <button onClick={toggleMobileMenu}>
-                {/* Use an icon or any visual indicator for the mobile menu button */}
-                <div className="text-[#aaadac] py-10 hover:text-[#3f4139]">
-                  <X />
-                </div>
-              </button>
-              {navItems.map((item, index) => (
-                <div key={index} className="my-2 gap-8">
-                  <Link href={item.link} passHref onClick={toggleMobileMenu}>
-                    {item.label}
-                  </Link>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};
 
-export default Navbar;
+      {/* Mobile Navigation */}
+      <div className="md:hidden">
+        <div className="flex items-center justify-between px-6 py-4">
+          <Link href="/">
+            <Image
+              src="/images/ellegiacally_rotten_favicon.ico"
+              alt={`${SITE_CONFIG.name} logo`}
+              width={45}
+              height={45}
+              className="h-[45px] w-[45px]"
+            />
+          </Link>
+          <button
+            type="button"
+            onClick={toggleMobileMenu}
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
+          >
+            <Menu className="text-[#aaadac] hover:text-[#3f4139]" />
+          </button>
+        </div>
+
+        {isMobileMenuOpen && (
+          <div className="flex h-full flex-col items-center bg-[#181818] px-4 py-2">
+            <button
+              type="button"
+              onClick={closeMobileMenu}
+              aria-label="Close menu"
+              className="py-10"
+            >
+              <X className="text-[#aaadac] hover:text-[#3f4139]" />
+            </button>
+            {NAV_ITEMS.map((item) => (
+              <div key={item.id} className="my-2 gap-8">
+                <Link
+                  href={item.link}
+                  onClick={closeMobileMenu}
+                  className="text-[#dee5e3] hover:text-red-400"
+                >
+                  {item.label}
+                </Link>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}

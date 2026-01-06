@@ -1,16 +1,21 @@
-import React from 'react';
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import { SITE_CONFIG } from '@/config/site';
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-export const metadata = {
-  title: 'Contact Me | elegiacal & rotten',
-  description: 'A place where people can poetically express themselves. elegiacal & rotten',
-}
-const Layout: React.FC<LayoutProps> = ({ children }) => {
-  return (
-    <div>{children}</div>
-  );
-}
+export const metadata: Metadata = {
+  title: 'Contact',
+  description: `Get in touch with ${SITE_CONFIG.name}. Send a message or find helpful resources.`,
+  openGraph: {
+    title: `Contact | ${SITE_CONFIG.name}`,
+    description: `Get in touch with ${SITE_CONFIG.name}. Send a message or find helpful resources.`,
+    type: 'website',
+  },
+};
 
-export default Layout;
+export default function SupportLayout({
+  children,
+}: {
+  readonly children: ReactNode;
+}): ReactNode {
+  return children;
+}
