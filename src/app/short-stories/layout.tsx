@@ -1,16 +1,23 @@
-import React from 'react';
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import { SITE_CONFIG } from '@/config/site';
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-export const metadata = {
-  title: 'Stories | elegiacal & rotten',
-  description: 'A place where people can poetically express themselves. elegiacal & rotten',
-}
-const Layout: React.FC<LayoutProps> = ({ children }) => {
-  return (
-    <div>{children}</div>
-  );
-}
+export const metadata: Metadata = {
+  title: 'Short Stories',
+  description:
+    'Read captivating short stories that explore the human condition through creative narrative.',
+  openGraph: {
+    title: `Short Stories | ${SITE_CONFIG.name}`,
+    description:
+      'Read captivating short stories that explore the human condition through creative narrative.',
+    type: 'website',
+  },
+};
 
-export default Layout;
+export default function ShortStoriesLayout({
+  children,
+}: {
+  readonly children: ReactNode;
+}): ReactNode {
+  return children;
+}

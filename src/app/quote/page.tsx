@@ -1,61 +1,56 @@
-"use client";
-import React from "react";
-import { motion } from "framer-motion";
+'use client';
 
-const index = () => {
+import type { JSX } from 'react';
+import { motion } from 'framer-motion';
+
+export default function QuotePage(): JSX.Element {
   return (
-    <main className="flex  flex-col ">
-      <div
-        className="bg-cover  bg-center object-contain h-[700px] w-full "
-       
+    <main className="flex flex-col">
+      {/* Quote Section */}
+      <section
+        className="h-[440px] w-full bg-cover bg-center object-contain"
         style={{
           backgroundImage: "url('/images/quote_2_ellegiacally_rotten.jpg')",
-          // width: "1559px",
-          height: "440px",
-
-          backgroundRepeat: "repeat",
-          objectFit: "cover",
-          backgroundPosition: "right center",
-         
+          backgroundRepeat: 'repeat',
+          objectFit: 'cover',
+          backgroundPosition: 'right center',
         }}
       >
         <motion.div
           initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1.5 }}
+          animate={{ y: 0, opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ ease: "easeInOut", duration: 1.5 }}
-          className="flex flex-col justify-center items-center my-[100px] max-md:justify-center max-md:items-center "
+          transition={{ ease: 'easeInOut', duration: 1.5 }}
+          className="my-[100px] flex flex-col items-center justify-center"
         >
-          <h6
-            className="text-[#dee5e3]   text-1xl tracking-[0.2rem]	line-height-[1.5rem]  leading-relaxed"
-            style={{ fontFamily: "Raleway" }}
+          <blockquote
+            className="text-center text-xl leading-relaxed tracking-[0.2rem] text-[#dee5e3]"
+            style={{ fontFamily: 'Raleway' }}
           >
-            “We don&apos;t see things as they are,we <br />{" "}
-            <span
-              className="flex leading-relaxed  text-[#dee5e3]  justify-center "
-              style={{ fontFamily: "Raleway" }}
-            >
-              see them as we are.”{" "}
+            &ldquo;We don&apos;t see things as they are, we
+            <br />
+            <span className="flex justify-center leading-relaxed text-[#dee5e3]">
+              see them as we are.&rdquo;
             </span>
-          </h6>
+          </blockquote>
 
-          <p className="leading-relaxed my-4 text-[#dee5e3] font-sans">
+          <cite className="my-4 font-sans leading-relaxed text-[#dee5e3] not-italic">
             Anaïs Nin
-          </p>
+          </cite>
         </motion.div>
-      </div>
-      <div
-        className="h-[700px]  w-full bg-cover bg-right-bottom"
+      </section>
+
+      {/* Decorative Section */}
+      <section
+        className="h-[740px] w-full bg-cover bg-right-bottom"
         style={{
           backgroundImage: "url('/images/quote_1_ellegiacally_rotten.jpg')",
-            backgroundSize: 'auto',
-          backgroundRepeat: "repeat",
-          height: "740px",
-          backgroundPosition: "left center",
+          backgroundSize: 'auto',
+          backgroundRepeat: 'repeat',
+          backgroundPosition: 'left center',
         }}
-      ></div>
+        aria-hidden="true"
+      />
     </main>
   );
-};
-
-export default index;
+}
