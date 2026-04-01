@@ -138,7 +138,3 @@ For other platforms, ensure Node.js 22+ is available and run:
 ```bash
 npm run build
 ```
-
-## License
-
-Private project. All rights reserved.
