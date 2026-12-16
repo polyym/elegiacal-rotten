@@ -1,25 +1,31 @@
 'use client';
 
-import type { JSX } from 'react';
+import type { JSX, ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { NavLinkProps } from '@/types/content';
+import { pathOf } from '@/lib/site';
+
+interface NavLinkProps {
+	readonly href: string;
+	readonly className: string;
+	readonly children: ReactNode;
+	readonly onClick?: () => void;
+}
 
 /**
- * Navigation link component that highlights when active.
+ * A link that marks itself as the current page when its address is open. Only
+ * the path counts, so '/poems#posts' is the current page on /poems.
  */
-export function NavLink({ href, children }: NavLinkProps): JSX.Element {
-  const pathname = usePathname();
-  const isActive = pathname === href;
-
-  return (
-    <Link
-      href={href}
-      className={`text-sm font-light transition-colors hover:text-red-400 ${
-        isActive ? 'text-[#b73d3d]' : ''
-      }`}
-    >
-      {children}
-    </Link>
-  );
+export function NavLink({ href, className, children, onClick }: NavLinkProps): JSX.Element {
+	const isCurrent = usePathname() === pathOf(href);
+	return (
+		<Link
+			href={href}
+			className={className}
+			aria-current={isCurrent ? 'page' : undefined}
+			{...(onClick === undefined ? {} : { onClick })}
+		>
+			{children}
+		</Link>
+	);
 }

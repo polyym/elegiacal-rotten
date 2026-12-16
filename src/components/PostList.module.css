@@ -1,0 +1,36 @@
+/* One track, which can shrink below the longest word in it, so a long title wraps instead of widening the page */
+.rows,
+.grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.rows {
+	gap: 2rem;
+}
+
+/*
+ * One card to a row on a phone, two from 40rem. A card is at most 420px wide.
+ * Where the column is wider than that, the card keeps to the column's left
+ * edge, under the list's heading and the bar.
+ */
+.grid {
+	gap: 1.5rem;
+	justify-items: start;
+}
+
+@media (min-width: 40rem) {
+	.rows,
+	.grid {
+		padding-block: 2.5rem;
+	}
+
+	/*
+	 * Each track is at most as wide as a card. Where the column is wider, as it
+	 * is with larger text, the two cards keep to its two edges.
+	 */
+	.grid {
+		grid-template-columns: repeat(2, minmax(0, 420px));
+		justify-content: space-between;
+	}
+}

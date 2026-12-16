@@ -1,0 +1,94 @@
+# Every push to main goes live, so these checks run before the build, and a push
+# that fails one never reaches the site. The browser tests run on GitHub beside
+# the deploy: they report a fault but do not stop it.
+[build]
+  command = "npm test && npm run check && npm run lint && npm run format:check && npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "26.15.0"
+  NPM_VERSION = "11"
+  # Next.js sends usage reports from each build unless told not to
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "accelerometer=(), bluetooth=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    # Next.js starts each page with inline scripts, and next/image sets inline
+    # styles, so both need 'unsafe-inline' here. For scripts each page is
+    # stricter: scripts/script-policy.ts gives it a policy of its own that runs
+    # only the inline scripts it was built with. The contact form sends with
+    # fetch to this site's own function, so a plain form submission is never
+    # needed.
+    Content-Security-Policy = "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+
+# Files under /_next/static carry a hash of their contents or the build's id in
+# their path, so a browser may keep them for good.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, immutable, max-age=31536000"
+
+[[redirects]]
+  from = "https://elegiacally-rotten.netlify.app/*"
+  to = "https://elegiacally-rotten.com/:splat"
+  status = 301
+  force = true
+
+# The Short Stories page is built only once a story exists. Until then its old
+# address goes to the home page. Once the page exists, its file is served
+# instead, because this rule is not forced.
+[[redirects]]
+  from = "/short-stories"
+  to = "/"
+  status = 302
+
+# The Wix site's addresses for the posts and lists, so that an old link or
+# bookmark reaches the same page here. None is forced: a file at the same path
+# would answer first, and none exists.
+[[redirects]]
+  from = "/post/a-rhetoricians-dream"
+  to = "/post/5"
+  status = 301
+
+[[redirects]]
+  from = "/post/hair-fall"
+  to = "/post/4"
+  status = 301
+
+[[redirects]]
+  from = "/post/an-almost-deadly-trilogy-in-sanity"
+  to = "/post/3"
+  status = 301
+
+[[redirects]]
+  from = "/post/an-almost-deadly-trilogy-the-question-of-time"
+  to = "/post/2"
+  status = 301
+
+[[redirects]]
+  from = "/post/an-almost-deadly-trilogy-in-chaos"
+  to = "/post/1"
+  status = 301
+
+[[redirects]]
+  from = "/home/categories/poems"
+  to = "/poems"
+  status = 301
+
+# Goes on to the home page, by the /short-stories rule above, until a story exists
+[[redirects]]
+  from = "/home/categories/short-stories"
+  to = "/short-stories"
+  status = 301
+
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301

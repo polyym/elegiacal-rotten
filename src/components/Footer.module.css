@@ -1,0 +1,125 @@
+.footer {
+	margin-block: 0.25rem;
+	padding-block: 0.25rem;
+	border-block: 2px solid var(--colour-footer-outer);
+}
+
+.frame {
+	margin-block: 0.5rem;
+	border-block: 2px solid var(--colour-footer-inner);
+}
+
+/* Centred, with little room at the sides on a phone */
+.content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+	padding: 1.75rem 1.5rem;
+	text-align: center;
+	color: var(--colour-footer);
+}
+
+/* Sized so that the name stays on one line on a 320px screen */
+.name {
+	font-family: var(--font-display);
+	font-size: var(--text-xl);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
+}
+
+/* Two even rows of three on a phone, rather than a long row and one left over */
+.links {
+	display: grid;
+	grid-template-columns: repeat(3, auto);
+	justify-content: center;
+	justify-items: center;
+	column-gap: 1.25rem;
+	row-gap: 0.25rem;
+}
+
+/*
+ * Three rows of two where three links to a row would not fit. A rem in a
+ * media query follows the reader's text size, so at a phone's usual widths
+ * this matches only when the text is large: 19rem is 304px at the default
+ * size.
+ */
+@media (max-width: 19rem) {
+	.links {
+		grid-template-columns: repeat(2, auto);
+	}
+}
+
+.link {
+	display: inline-block;
+	font-size: var(--text-sm);
+	line-height: var(--text-sm-leading);
+}
+
+.name,
+.link,
+.source {
+	transition: color var(--hover-fade);
+}
+
+/*
+ * A finger needs a target 44px tall and 44px wide. A short link such as About
+ * grows to that width with its text in the middle; the name is wider already.
+ */
+@media (pointer: coarse) {
+	.name,
+	.link {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--touch-target);
+	}
+
+	.link {
+		justify-content: center;
+		min-width: var(--touch-target);
+	}
+}
+
+.credit {
+	font-size: var(--text-sm);
+	line-height: var(--text-sm-leading);
+}
+
+/* The notice is small print by meaning; it keeps the size of the links above it */
+.credit small {
+	font-size: inherit;
+}
+
+/* A link inside a sentence is underlined, not told apart by colour alone */
+.source {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* Only where a pointer can hover: on a touch screen the state would stay after a tap */
+@media (hover: hover) {
+	.name:hover,
+	.link:hover,
+	.source:hover {
+		color: var(--colour-pale);
+	}
+}
+
+@media (min-width: 40rem) {
+	.content {
+		gap: 1.5rem;
+		padding: 2.5rem 60px;
+	}
+
+	.name {
+		font-size: var(--text-2xl);
+		letter-spacing: var(--tracking-title);
+	}
+
+	/* One row, wrapping if it must */
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 2rem;
+	}
+}

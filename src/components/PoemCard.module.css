@@ -1,0 +1,143 @@
+/*
+ * The cover above the details below 48rem, beside them from there. The track
+ * can shrink below the longest word in it, so a long title wraps instead of
+ * widening the page.
+ */
+.card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+/*
+ * A square frame of black for the whole cover. A square cover fills it; a
+ * tall one stands in the middle with the black beside it.
+ */
+.cover {
+	position: relative;
+	isolation: isolate;
+	aspect-ratio: 1;
+	background-color: var(--colour-black);
+}
+
+/*
+ * The details sit on the dark post photograph under a scrim of the page
+ * colour, so its orange glow stays faint and pale text keeps well over 4.5:1
+ * at the photograph's brightest point. The avatar, title and rule all start
+ * at the one inset.
+ */
+.details {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	padding: 1.5rem;
+	color: var(--colour-pale);
+}
+
+.details::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: color-mix(in srgb, var(--colour-page) 50%, transparent);
+}
+
+.byline {
+	font-size: var(--text-xs);
+	line-height: var(--text-xs-leading);
+}
+
+.heading {
+	margin-top: 1.25rem;
+}
+
+.title {
+	color: var(--colour-title);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+}
+
+/* The link stretches over the whole panel */
+.title::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+/*
+ * Only where a pointer can hover: on a touch screen the state would stay after
+ * a tap. An underline, not a darker colour, so the title keeps its contrast.
+ */
+@media (hover: hover) {
+	.details:hover .title {
+		text-decoration-line: underline;
+	}
+}
+
+/*
+ * In the flow, so the rule and label never meet the text. Below 48rem the
+ * panel ends with them; from there it is at least 420px tall and the
+ * byline's bottom margin pushes the title, rule and label to its foot.
+ */
+.foot {
+	margin-top: auto;
+	padding-top: 2rem;
+}
+
+.rule {
+	border-top: 0.2px solid var(--colour-rule);
+}
+
+.kind {
+	margin-top: 0.5rem;
+}
+
+/* Side by side from here, each half of the column */
+@media (min-width: 48rem) {
+	.card {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	/*
+	 * A box with an aspect ratio is not stretched unless told to be. Beside a
+	 * taller panel, as on a narrow column or with larger text, the frame takes
+	 * the panel's height
+	 */
+	.cover {
+		align-self: stretch;
+		justify-self: stretch;
+	}
+
+	.details {
+		min-height: 420px;
+	}
+
+	/* The title sits on the rule at the panel's foot, as on a post card */
+	.byline {
+		margin-bottom: auto;
+	}
+
+	.foot {
+		margin-top: 0;
+		padding-top: 1rem;
+	}
+}
+
+/*
+ * Forced colours hide the cover's picture, so the details take the whole
+ * card, as tall as their text, and leave no empty box.
+ */
+@media (forced-colors: active) {
+	.cover {
+		display: none;
+	}
+
+	.card {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.details {
+		min-height: auto;
+	}
+}

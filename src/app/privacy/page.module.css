@@ -1,0 +1,65 @@
+/* One column of prose, short enough in the line to read with ease */
+.page {
+	width: min(100% - 2 * var(--page-gutter), 40rem);
+	margin: 4rem auto 6rem;
+	color: var(--colour-pale);
+}
+
+/* A word too long for the screen, as with larger text, breaks instead of widening the page */
+.title {
+	margin-bottom: 1rem;
+	font-family: var(--font-display);
+	font-size: var(--text-3xl);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-title);
+	overflow-wrap: anywhere;
+}
+
+.lead {
+	font-size: var(--text-lg);
+	line-height: var(--text-lg-leading);
+}
+
+.heading {
+	margin-block: 2.5rem 0.75rem;
+	font-family: var(--font-display);
+	font-size: var(--text-xl);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
+}
+
+.text {
+	line-height: var(--leading-relaxed);
+}
+
+.text + .text {
+	margin-top: 1rem;
+}
+
+/* A link inside a sentence is underlined, not told apart by colour alone */
+.link {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	transition: color var(--hover-fade);
+}
+
+/* Only where a pointer can hover: on a touch screen the state would stay after a tap */
+@media (hover: hover) {
+	.link:hover {
+		color: var(--colour-white);
+	}
+}
+
+@media (min-width: 40rem) {
+	.page {
+		margin-block: 5rem 8rem;
+	}
+
+	.title {
+		font-size: var(--text-4xl);
+	}
+
+	.heading {
+		font-size: var(--text-2xl);
+	}
+}

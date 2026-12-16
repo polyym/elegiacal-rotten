@@ -1,0 +1,8 @@
+/*
+ * Each page's sections stack in a column. As flex items they keep their
+ * children's margins inside them, which the page layouts rely on.
+ */
+.main {
+	display: flex;
+	flex-direction: column;
+}

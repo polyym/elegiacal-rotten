@@ -1,0 +1,167 @@
+/*
+ * The photograph's own block, with the form over it. It is at least as tall as
+ * the whole photograph at the screen's width, so the photograph is never
+ * cropped at its top or foot.
+ */
+.opening {
+	position: relative;
+	isolation: isolate;
+	aspect-ratio: 1280 / 719;
+	padding-bottom: 8rem;
+}
+
+/* It darkens towards its own edges. This softens the last of it into the page's black */
+.photograph {
+	mask-image: linear-gradient(to top, transparent, var(--colour-black) 4rem);
+}
+
+/* Clear of the header, as on the Wix page */
+.portrait {
+	display: flex;
+	justify-content: center;
+	margin-top: 3.5rem;
+	padding-inline: var(--page-gutter);
+}
+
+/* The whole photograph, in its own shape */
+.portraitImage {
+	width: 280px;
+}
+
+.heading {
+	margin-block: 2.5rem;
+	padding-inline: var(--page-gutter);
+	text-align: center;
+}
+
+/* A word too long for the screen, as with larger text, breaks instead of widening the page */
+.title {
+	text-align: center;
+	font-family: var(--font-display);
+	font-size: var(--text-3xl);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-title);
+	color: var(--colour-pale);
+	overflow-wrap: anywhere;
+}
+
+.helpNow {
+	margin-top: 1rem;
+	font-size: var(--text-base);
+	line-height: var(--text-base-leading);
+	color: var(--colour-pale);
+}
+
+/* Underlined, as a link in a sentence. The padding makes it tall enough for a thumb. */
+.helpLink {
+	display: inline-block;
+	padding-block: 0.625rem;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* Below the photograph, on the page's own black, and down the form's centre line */
+.resources {
+	/* A flex column centres even a word wider than the gutters leave room for, as with larger text */
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: 2rem;
+	padding: 0 var(--page-gutter) 5rem;
+	text-align: center;
+	font-size: var(--text-base);
+	line-height: var(--text-base-leading);
+	/* Raleway's own figures rise and fall like small letters. Level ones are quicker to read */
+	font-variant-numeric: lining-nums;
+	color: var(--colour-pale);
+}
+
+/* Balanced, so that larger text does not leave its last word on a line alone */
+.intro {
+	margin-top: 1rem;
+	text-wrap: balance;
+	font-size: var(--text-lg);
+	line-height: var(--text-lg-leading);
+}
+
+/* As wide as the form's fields, so a longer line wraps within the same column */
+.resourceList {
+	display: flex;
+	flex-direction: column;
+	gap: 2.5rem;
+	max-width: calc(var(--form-width) - 2 * var(--page-gutter));
+	margin-top: 2.5rem;
+}
+
+.resourceName {
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
+}
+
+/*
+ * A service's name or number. The padding makes it tall enough for a thumb.
+ * The underline is quiet, and one thickness whatever the size of the type.
+ */
+.resourceLink {
+	display: inline-block;
+	padding-block: 0.75rem;
+	text-decoration: underline;
+	text-decoration-color: var(--colour-muted);
+	text-decoration-thickness: 0.0625rem;
+	text-underline-offset: 0.25em;
+	transition:
+		color var(--hover-fade),
+		text-decoration-color var(--hover-fade);
+}
+
+/* Each on its own line. One too long for a phone wraps evenly */
+.line {
+	display: block;
+	text-wrap: balance;
+}
+
+/*
+ * The number to ring first, as large as the page's title and with the one
+ * bright underline. With larger text its size stops before the number would
+ * run into the gutters.
+ */
+.lead {
+	margin-top: 0.5rem;
+	font-family: var(--font-display);
+	font-size: min(var(--text-3xl), 15vw);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
+	text-decoration-color: currentcolor;
+}
+
+/* Only where a pointer can hover: on a touch screen the state would stay after a tap */
+@media (hover: hover) {
+	.resourceLink:hover {
+		color: var(--colour-white);
+		text-decoration-color: currentcolor;
+	}
+}
+
+@media (min-width: 40rem) {
+	.title {
+		font-size: var(--text-4xl);
+	}
+
+	.lead {
+		font-size: var(--text-4xl);
+	}
+}
+
+/*
+ * The line that leads down to the services is for a phone, upright or on its
+ * side, where the form fills the screen. Larger screens keep the footer's
+ * link to them.
+ */
+@media (min-width: 48rem) and (min-height: 30rem) {
+	.helpNow {
+		display: none;
+	}
+}

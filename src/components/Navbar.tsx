@@ -1,124 +1,137 @@
 'use client';
 
 import type { JSX } from 'react';
-import { useState, useEffect } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS, SITE_CONFIG } from '@/config/site';
+import { usePathname } from 'next/navigation';
+import { LOGO, NAV_ITEMS, SITE_NAME } from '@/lib/site';
+import { Icon } from './Icon';
 import { NavLink } from './NavLink';
+import styles from './Navbar.module.css';
+
+const LOGO_SIZE = 45;
 
 /**
- * Main navigation bar component with responsive mobile menu.
+ * The bar at the top of every page. It always shows the logo and the site's
+ * name. From medium screens up the links sit under them; below that, a button
+ * opens the links in a panel under the bar.
  */
 export function Navbar(): JSX.Element {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+	// The panel is open on the page it was opened on. A move to another page,
+	// by a link or the browser's back button, forgets that, so the panel is
+	// still closed when the visitor comes back
+	const pathname = usePathname();
+	const [openOn, setOpenOn] = useState<string | null>(null);
+	if (openOn !== null && openOn !== pathname) {
+		setOpenOn(null);
+	}
+	const isOpen = openOn === pathname;
+	const toggleRef = useRef<HTMLButtonElement>(null);
+	const panelId = useId();
 
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.classList.add('menu-open');
-    } else {
-      document.body.classList.remove('menu-open');
-    }
-    return () => {
-      document.body.classList.remove('menu-open');
-    };
-  }, [isMobileMenuOpen]);
+	// Escape closes the panel and puts the keyboard back on the menu button
+	useEffect(() => {
+		if (!isOpen) {
+			return;
+		}
+		function onKeyDown(event: KeyboardEvent): void {
+			if (event.key !== 'Escape') {
+				return;
+			}
+			setOpenOn(null);
+			toggleRef.current?.focus();
+		}
+		document.addEventListener('keydown', onKeyDown);
+		return () => {
+			document.removeEventListener('keydown', onKeyDown);
+		};
+	}, [isOpen]);
 
-  const toggleMobileMenu = (): void => {
-    setIsMobileMenuOpen((prev) => !prev);
-  };
+	function closeAndRefocus(): void {
+		setOpenOn(null);
+		toggleRef.current?.focus();
+	}
 
-  const closeMobileMenu = (): void => {
-    setIsMobileMenuOpen(false);
-  };
+	// It has no text of its own: the name beside it names the link home
+	const logo = (
+		<Image src={LOGO} alt="" width={LOGO_SIZE} height={LOGO_SIZE} className={styles.logo} />
+	);
 
-  return (
-    <nav className="my-1 border-y-2 border-[#262626]">
-      <div className="my-2 border-y border-[#565555]">
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex md:flex-col md:gap-2 md:px-[60px] md:py-10">
-          <div className="flex flex-row items-center justify-start gap-3">
-            <Link href="/">
-              <Image
-                src="/images/ellegiacally_rotten_favicon.ico"
-                alt={`${SITE_CONFIG.name} logo`}
-                width={45}
-                height={45}
-                className="h-[45px] w-[45px]"
-              />
-            </Link>
-            <Link href="/">
-              <h2
-                className="text-2xl leading-relaxed tracking-[0.2rem] text-[#e0e3e2]"
-                style={{ fontFamily: 'courier new' }}
-              >
-                {SITE_CONFIG.name}
-              </h2>
-            </Link>
-          </div>
+	return (
+		<nav className={styles.nav} aria-label="Main">
+			<div className={styles.frame}>
+				<div className={styles.desktop}>
+					<Link href="/" className={styles.brand}>
+						{logo}
+						<span className={styles.name}>{SITE_NAME}</span>
+					</Link>
+					<div className={styles.rule} />
+					<ul className={styles.links}>
+						{NAV_ITEMS.map((item) => (
+							<li key={item.href}>
+								<NavLink href={item.href} className={styles.link}>
+									{item.label}
+								</NavLink>
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
 
-          <div className="my-1 w-full border-t-[0.2px] border-[#dee5e3]" />
+			<div className={styles.mobile}>
+				<div className={styles.bar}>
+					{/* On the home page the address does not change, so the link closes the panel itself */}
+					<Link
+						href="/"
+						className={styles.home}
+						onClick={() => {
+							setOpenOn(null);
+						}}
+					>
+						{logo}
+						<span className={styles.homeName}>{SITE_NAME}</span>
+					</Link>
+					<button
+						ref={toggleRef}
+						type="button"
+						className={styles.iconButton}
+						aria-label="Menu"
+						aria-expanded={isOpen}
+						aria-controls={panelId}
+						onClick={() => {
+							setOpenOn(isOpen ? null : pathname);
+						}}
+					>
+						<Icon name="menu" />
+					</button>
+				</div>
 
-          <div className="flex flex-row items-center justify-between gap-2">
-            <div className="space-x-4">
-              {NAV_ITEMS.map((item) => (
-                <NavLink key={item.id} href={item.link}>
-                  {item.label}
-                </NavLink>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Navigation */}
-      <div className="md:hidden">
-        <div className="flex items-center justify-between px-6 py-4">
-          <Link href="/">
-            <Image
-              src="/images/ellegiacally_rotten_favicon.ico"
-              alt={`${SITE_CONFIG.name} logo`}
-              width={45}
-              height={45}
-              className="h-[45px] w-[45px]"
-            />
-          </Link>
-          <button
-            type="button"
-            onClick={toggleMobileMenu}
-            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isMobileMenuOpen}
-          >
-            <Menu className="text-[#aaadac] hover:text-[#3f4139]" />
-          </button>
-        </div>
-
-        {isMobileMenuOpen && (
-          <div className="flex h-full flex-col items-center bg-[#181818] px-4 py-2">
-            <button
-              type="button"
-              onClick={closeMobileMenu}
-              aria-label="Close menu"
-              className="py-10"
-            >
-              <X className="text-[#aaadac] hover:text-[#3f4139]" />
-            </button>
-            {NAV_ITEMS.map((item) => (
-              <div key={item.id} className="my-2 gap-8">
-                <Link
-                  href={item.link}
-                  onClick={closeMobileMenu}
-                  className="text-[#dee5e3] hover:text-red-400"
-                >
-                  {item.label}
-                </Link>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </nav>
-  );
+				<div id={panelId} className={styles.panel} hidden={!isOpen}>
+					<button
+						type="button"
+						className={`${styles.iconButton} ${styles.close}`}
+						aria-label="Close menu"
+						onClick={closeAndRefocus}
+					>
+						<Icon name="close" />
+					</button>
+					<ul className={styles.panelLinks}>
+						{NAV_ITEMS.map((item) => (
+							<li key={item.href}>
+								<NavLink
+									href={item.href}
+									className={styles.panelLink}
+									// A link to the page already open changes nothing else, so the keyboard goes back to the button
+									onClick={closeAndRefocus}
+								>
+									{item.label}
+								</NavLink>
+							</li>
+						))}
+					</ul>
+				</div>
+			</div>
+		</nav>
+	);
 }

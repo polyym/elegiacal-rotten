@@ -1,0 +1,196 @@
+/*
+ * The column the page lines up on: the links above the poem, the poem and
+ * its heading, the ways on and the Recent Posts bar all start at its left
+ * edge. A narrow screen keeps the page gutter either side of it.
+ */
+.content {
+	width: min(var(--content-width), 100% - 2 * var(--page-gutter));
+	margin: 1.5rem auto 4rem;
+}
+
+.sectionLinks {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 1.5rem;
+}
+
+/* Each hit area is at least 44px each way. The padding adds height without moving the text */
+.sectionLink,
+.seeAll {
+	display: inline-block;
+	min-width: var(--touch-target);
+	padding-block: calc((var(--touch-target) - 1lh) / 2);
+	margin-block: calc((1lh - var(--touch-target)) / 2);
+	color: var(--colour-white);
+	transition: color var(--hover-fade);
+}
+
+/* Links in a line of text are underlined, so they are not told apart by colour alone */
+.partLink,
+.inlineLink {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	transition: color var(--hover-fade);
+}
+
+/* Only where a pointer can hover: on a touch screen the state would stay after a tap */
+@media (hover: hover) {
+	.sectionLink:hover,
+	.seeAll:hover,
+	.partLink:hover,
+	.inlineLink:hover {
+		color: var(--colour-hover);
+	}
+}
+
+.article {
+	margin-top: 2.5rem;
+	color: var(--colour-pale);
+}
+
+/* The tighter spacing keeps the byline on one line at 390px */
+.byline {
+	--dot-space: 0.5rem;
+}
+
+/*
+ * On a phone the size follows the screen's width, up to the type scale's 3xl,
+ * so that the longest title today keeps to three lines from 320px up. From
+ * 48rem it is 2.5rem, the size Wix used, which the type scale has no step for.
+ * A word too long for the screen, as with larger text, breaks instead of
+ * widening the page.
+ */
+.title {
+	--title-wide: 2.5rem;
+	margin-top: 1.5rem;
+	font-family: var(--font-display);
+	font-size: clamp(var(--text-xl), 7vw - 0.25rem, var(--text-3xl));
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+
+.updated {
+	margin-top: 0.75rem;
+	font-size: var(--text-sm);
+	line-height: var(--text-sm-leading);
+}
+
+.series {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: 0.75rem;
+	margin-top: 1.25rem;
+}
+
+.seriesName {
+	font-family: var(--font-display);
+	letter-spacing: var(--tracking-display);
+}
+
+.parts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+}
+
+/* A dot between parts. It has no text, so a screen reader passes over it */
+.part + .part::before {
+	content: '';
+	display: inline-block;
+	width: 4px;
+	height: 4px;
+	margin-inline: 0.75rem;
+	border-radius: 50%;
+	vertical-align: middle;
+	background-color: currentcolor;
+}
+
+/* The padding makes each hit area 44px tall without moving the text */
+.partLink {
+	display: inline-block;
+	padding-block: calc((var(--touch-target) - 1lh) / 2);
+	margin-block: calc((1lh - var(--touch-target)) / 2);
+}
+
+/* The part being read is bold, brighter and not underlined, so colour is not its only mark */
+.currentPart {
+	font-weight: 700;
+	color: var(--colour-white);
+}
+
+/*
+ * Line breaks show as the poet wrote them; spaces at the start of a line do
+ * not. A line too long for the screen wraps with the rest indented, so the
+ * screen's breaks look different from the poet's. A browser that does not
+ * know these keywords drops the rule and keeps every line flush. A word too
+ * long for the screen, as with larger text, breaks instead of widening the
+ * page.
+ */
+.text {
+	margin-top: 2.5rem;
+	font-size: var(--text-lg);
+	line-height: var(--leading-relaxed);
+	white-space: pre-line;
+	text-indent: 1.5em hanging each-line;
+	overflow-wrap: anywhere;
+}
+
+.end {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1.5rem;
+	margin-top: 3rem;
+}
+
+.adjacent {
+	margin-top: 4rem;
+}
+
+.recent {
+	margin-top: 4rem;
+}
+
+.recentBar {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.recentCards {
+	display: none;
+}
+
+@media (min-width: 40rem) {
+	.byline {
+		--dot-space: 0.75rem;
+	}
+
+	/* The cards bring their own space above them */
+	.recentBar {
+		margin-bottom: 0;
+	}
+
+	.recentRows {
+		display: none;
+	}
+
+	.recentCards {
+		display: block;
+	}
+}
+
+@media (min-width: 48rem) {
+	.content {
+		margin-block: 8rem;
+	}
+
+	.title {
+		font-size: var(--title-wide);
+	}
+}

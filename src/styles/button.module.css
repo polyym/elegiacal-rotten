@@ -1,0 +1,57 @@
+/*
+ * The site's one button, for links and buttons alike. A component joins two
+ * classes: `button` and one look, `filled` for the main action or
+ * `outlined` for the one beside it, then adds its own class for placement:
+ *
+ *   import button from '@/styles/button.module.css';
+ *   <button className={`${button.button} ${button.filled} ${styles.send}`}>
+ *
+ * It is as wide as its label unless the component says otherwise.
+ */
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--button-height);
+	/*
+	 * Room above and below the label, so a label that wraps or larger text
+	 * never meets the edge. At the default text size a label on one line keeps
+	 * the button's height.
+	 */
+	padding: 0.5rem 1.5rem;
+	border: 1px solid;
+	font-family: var(--font-sans);
+	font-size: var(--text-base);
+	line-height: var(--text-base-leading);
+	font-weight: 500;
+	text-align: center;
+	transition:
+		background-color var(--button-fade),
+		border-color var(--button-fade),
+		color var(--button-fade);
+}
+
+/* The border stays under forced colours, which drop the fill */
+.filled {
+	border-color: var(--colour-button);
+	background-color: var(--colour-button);
+	color: var(--colour-button-text);
+}
+
+.outlined {
+	border-color: var(--colour-white);
+	color: var(--colour-white);
+}
+
+/* Only where a pointer can hover: on a touch screen the state would stay after a tap */
+@media (hover: hover) {
+	.filled:hover {
+		border-color: transparent;
+		background-color: var(--colour-button-hover);
+	}
+
+	.outlined:hover {
+		background-color: var(--colour-white);
+		color: var(--colour-button-text);
+	}
+}

@@ -1,0 +1,70 @@
+/*
+ * Two photographs: the band with the quote, then the second photograph below
+ * it, on one ground of black. The band's lower edge fades into that black,
+ * and the second photograph stands whole on it, its own black edge unseen.
+ */
+.quote {
+	width: 100%;
+	background-color: var(--colour-black);
+	padding-bottom: 4rem;
+}
+
+.second {
+	width: min(100% - 2 * var(--page-gutter), 80rem);
+	margin-inline: auto;
+}
+
+.band {
+	position: relative;
+	isolation: isolate;
+	min-height: 440px;
+}
+
+/* A mask uses only alpha, so its colour does not show: solid to 55%, then fading out */
+.bandImage {
+	object-position: right center;
+	mask-image: linear-gradient(to bottom, var(--colour-black) 55%, transparent);
+}
+
+.figure {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 100px var(--page-gutter);
+}
+
+/* Evens out the line lengths when the quote wraps */
+.words {
+	text-align: center;
+	text-wrap: balance;
+	font-size: var(--text-xl);
+	line-height: var(--leading-relaxed);
+	letter-spacing: var(--tracking-title);
+	color: var(--colour-pale);
+}
+
+/* The break suits a wide screen only: a phone wraps the quote where it falls */
+.words br {
+	display: none;
+}
+
+.author {
+	margin-block: 1rem;
+	line-height: var(--leading-relaxed);
+	color: var(--colour-pale);
+}
+
+.author cite {
+	font-style: normal;
+}
+
+@media (min-width: 48rem) {
+	.quote {
+		padding-bottom: 6rem;
+	}
+
+	.words br {
+		display: inline;
+	}
+}

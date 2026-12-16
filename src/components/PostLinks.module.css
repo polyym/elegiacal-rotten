@@ -1,0 +1,69 @@
+.links {
+	display: grid;
+	gap: 1rem;
+}
+
+/* The whole row is the link, so its focus ring goes round the cover and the words */
+.row {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	min-height: var(--touch-target);
+	color: var(--colour-pale);
+}
+
+/* The whole cover, small: a tall one is narrower than its square */
+.thumb {
+	flex-shrink: 0;
+	width: 64px;
+	height: 64px;
+	object-fit: contain;
+}
+
+.words {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	min-width: 0;
+}
+
+.label {
+	font-size: var(--text-sm);
+	line-height: var(--text-sm-leading);
+}
+
+/* A word too long for the row, as with larger text, breaks instead of widening the page */
+.title {
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
+	color: var(--colour-white);
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+	transition: color var(--hover-fade);
+}
+
+.date {
+	font-size: var(--text-xs);
+	line-height: var(--text-xs-leading);
+}
+
+/* Only where a pointer can hover: on a touch screen the state would stay after a tap */
+@media (hover: hover) {
+	.row:hover .title {
+		color: var(--colour-hover);
+	}
+}
+
+/* The next post keeps the right-hand column, even on a page with no previous one */
+@media (min-width: 40rem) {
+	.pair {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 1.5rem;
+	}
+
+	.pair .next {
+		grid-column: 2;
+	}
+}

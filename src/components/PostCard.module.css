@@ -1,0 +1,71 @@
+/*
+ * The text sits on the cover, over a scrim of 65% black that fades out
+ * towards the middle of the card. At that strength pale text keeps more than
+ * 4.5:1 even where the photograph is white. The card is at most 420px wide
+ * and at least 420px tall: square where it has room for its full width, and
+ * taller where it is narrower or the text is larger, so its text never spills
+ * out. The cover shows whole on the card's black, which fills whatever the
+ * cover's shape leaves.
+ */
+.card {
+	--scrim: color-mix(in srgb, var(--colour-black) 65%, transparent);
+	--inset: 1.5rem;
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	width: 100%;
+	max-width: 420px;
+	min-height: 420px;
+	background-color: var(--colour-black);
+	color: var(--colour-pale);
+}
+
+.top {
+	padding: 1rem var(--inset) 2.5rem;
+	background-image: linear-gradient(to bottom, var(--scrim) calc(100% - 2.5rem), transparent);
+}
+
+.byline {
+	font-size: var(--text-xs);
+	line-height: var(--text-xs-leading);
+}
+
+.bottom {
+	padding: 3rem var(--inset) var(--inset);
+	background-image: linear-gradient(to top, var(--scrim) calc(100% - 3rem), transparent);
+}
+
+.title {
+	color: var(--colour-title);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+}
+
+/* The link stretches over the whole card */
+.title::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+/*
+ * Only where a pointer can hover: on a touch screen the state would stay after
+ * a tap. An underline, not a darker colour, so the title keeps its contrast.
+ */
+@media (hover: hover) {
+	.card:hover .title {
+		text-decoration-line: underline;
+	}
+}
+
+.rule {
+	margin-top: 1rem;
+	border-top: 0.2px solid var(--colour-rule);
+}
+
+.kind {
+	margin-top: 0.5rem;
+}

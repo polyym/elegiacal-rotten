@@ -1,0 +1,188 @@
+.nav {
+	margin-block: 0.25rem;
+	border-block: 2px solid var(--colour-nav-outer);
+}
+
+/* A second, finer pair of rules inside the first. On small screens it holds nothing and shows as one line. */
+.frame {
+	margin-block: 0.5rem;
+	border-block: 1px solid var(--colour-nav-inner);
+}
+
+.desktop {
+	display: none;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	/* As wide as the name, so that the empty header beside it is not part of the link */
+	align-self: flex-start;
+}
+
+/* It keeps its size when the phone bar is short of room */
+.logo {
+	flex-shrink: 0;
+	width: 45px;
+	height: 45px;
+}
+
+.name {
+	font-family: var(--font-display);
+	font-size: var(--text-2xl);
+	line-height: var(--leading-relaxed);
+	letter-spacing: var(--tracking-title);
+	color: var(--colour-name);
+}
+
+.rule {
+	width: 100%;
+	margin-block: 0.25rem;
+	border-top: 0.2px solid var(--colour-rule);
+}
+
+.links {
+	display: flex;
+	gap: 1rem;
+}
+
+/* The padding makes the hit area taller without moving the text */
+.link {
+	display: inline-block;
+	padding-block: 0.75rem;
+	margin-block: -0.75rem;
+	font-size: var(--text-sm);
+	line-height: var(--text-sm-leading);
+	font-weight: 300;
+	transition: color var(--hover-fade);
+}
+
+/*
+ * A finger needs a target 44px wide too: a short link such as Home grows to
+ * that width with its text at the start, in line with the logo
+ */
+@media (pointer: coarse) {
+	.link {
+		display: inline-flex;
+		align-items: center;
+		min-width: var(--touch-target);
+	}
+}
+
+/* Only where a pointer can hover: on a touch screen the state would stay after a tap */
+@media (hover: hover) {
+	.link:hover,
+	.panelLink:hover {
+		color: var(--colour-hover);
+	}
+}
+
+.link[aria-current='page'],
+.panelLink[aria-current='page'] {
+	color: var(--colour-active);
+}
+
+/* Forced colours paint every link alike, so the current page is underlined there */
+@media (forced-colors: active) {
+	.link[aria-current='page'],
+	.panelLink[aria-current='page'] {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 4px;
+	}
+}
+
+.bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1rem 1.5rem;
+}
+
+/* The logo and the name, as the wide bar shows them, in a size a phone has room for */
+.home {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.homeName {
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
+	color: var(--colour-name);
+}
+
+/* A small phone: smaller and untracked, so the name, logo and button share one line at 320px */
+@media (width < 22.5rem) {
+	.home {
+		gap: 0.5rem;
+	}
+
+	.homeName {
+		font-size: var(--text-base);
+		letter-spacing: 0;
+	}
+}
+
+/* A 44px button around a 24px icon; the negative margin keeps the icon where it was */
+.iconButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--touch-target);
+	height: var(--touch-target);
+	margin: -10px;
+	color: var(--colour-icon);
+	transition: color var(--hover-fade);
+}
+
+@media (hover: hover) {
+	.iconButton:hover {
+		color: var(--colour-pale);
+	}
+}
+
+.panel {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 0.5rem 1rem;
+	background-color: var(--colour-menu);
+}
+
+.close {
+	height: auto;
+	margin-block: 0;
+	padding-block: 2.5rem;
+}
+
+.panelLinks {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.panelLink {
+	display: inline-block;
+	padding-block: 0.625rem;
+	color: var(--colour-pale);
+	transition: color var(--hover-fade);
+}
+
+@media (min-width: 48rem) {
+	.desktop {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 2.5rem 60px;
+	}
+
+	.mobile {
+		display: none;
+	}
+}

@@ -1,0 +1,29 @@
+/*
+ * The section around a backdrop needs:
+ *   position: relative;  so the picture fills it
+ *   isolation: isolate;  so the picture stays behind its content only
+ *
+ * The picture is cropped about its centre, object-position's initial value.
+ * Setting it here would tie with a caller's class that anchors the picture,
+ * and the order the stylesheets happen to load in would pick the winner.
+ */
+.backdrop {
+	z-index: -1;
+	object-fit: cover;
+}
+
+/* After .backdrop, so that it wins: the whole picture, centred in the section */
+.whole {
+	object-fit: contain;
+}
+
+/*
+ * Forced colours keep pictures, but the forced text, focus ring and edges
+ * need the theme's own background behind them, so no picture stays behind
+ * content, a cover included.
+ */
+@media (forced-colors: active) {
+	.backdrop {
+		display: none;
+	}
+}

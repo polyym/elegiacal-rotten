@@ -1,0 +1,147 @@
+/*
+ * The site's colours, fonts and type sizes. Components use these names and
+ * never a raw value, so a change here reaches every page.
+ *
+ * Breakpoints cannot be variables in a media query, so components write them
+ * out: 40rem (640px, small), 48rem (768px, medium), 64rem (1024px, large).
+ *
+ * What holds across the site:
+ * - It is dark only. There is no light theme.
+ * - Corners are square, apart from the author's round picture and the search
+ *   field.
+ * - A photograph a visitor comes to see shows whole, never cropped or hidden
+ *   to suit a layout: a post's cover, both photographs at the top of About,
+ *   the second photograph on Quote and the portrait on Contact Me. A
+ *   photograph behind text only sets a mood, and is cropped to cover its
+ *   section. Under forced colours any picture behind content gives way to
+ *   the theme's own background.
+ * - On Home, the lists, About, Quote and Contact Me, the opening words, the
+ *   form and the list rise into place once, as the page opens (.rise in
+ *   base.css). Posts, Privacy and the missing page stay still. Nothing else
+ *   moves by itself but the sending spinner.
+ */
+
+:root {
+	color-scheme: dark;
+
+	/* Page */
+	--colour-page: #09090b;
+	--colour-text: #fafafa;
+	--colour-white: #ffffff;
+	--colour-black: #000000;
+
+	/* Text on photographs */
+	--colour-pale: #dee5e3;
+	--colour-name: #e0e3e2;
+	--colour-title: #cdc8c8;
+	--colour-footer: #b7b9b8;
+	--colour-muted: #727171;
+
+	/* Links */
+	/*
+	 * The old #b73d3d reached 3.5:1 on the page, under the 4.5:1 that WCAG AA
+	 * asks of text this size. This is the same hue and chroma, lightened until
+	 * it reaches 4.5:1 on the menu panel too.
+	 */
+	--colour-active: #d45855;
+	--colour-hover: oklch(70.4% 0.191 22.216);
+
+	/* Buttons */
+	--colour-button: #fafafa;
+	--colour-button-text: #18181b;
+	/* As on the Wix site: the fill thins on hover, so the photograph behind shows through it */
+	--colour-button-hover: color-mix(in srgb, var(--colour-button) 60%, transparent);
+	--colour-icon: #aaadac;
+	--colour-search-icon: oklch(55.1% 0.027 264.364);
+
+	/* Rules and panels */
+	--colour-rule: #dee5e3;
+	--colour-nav-outer: #262626;
+	--colour-nav-inner: #565555;
+	--colour-footer-outer: #181818;
+	--colour-footer-inner: #0a0a0a;
+	--colour-menu: #181818;
+
+	/* Form */
+	--colour-field: oklch(87.2% 0.01 258.338);
+	--colour-placeholder: #a1a1aa;
+	--colour-error: oklch(63.7% 0.237 25.331);
+	--colour-error-panel: oklch(39.6% 0.141 25.723 / 50%);
+	--colour-error-text: oklch(88.5% 0.062 18.334);
+	--colour-success: oklch(72.3% 0.219 149.579);
+	--colour-success-panel: oklch(39.3% 0.095 152.535 / 50%);
+	--colour-success-text: oklch(92.5% 0.084 155.995);
+
+	/*
+	 * Fonts: two voices, as on the Wix site. Courier New for the name, titles
+	 * and headings; Raleway, served from this site by next/font, for everything
+	 * read and every control.
+	 */
+	--font-sans: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Courier New', courier, monospace;
+
+	/* Type sizes, each with the line height it is set with */
+	--text-xs: 0.75rem;
+	--text-xs-leading: 1rem;
+	--text-sm: 0.875rem;
+	--text-sm-leading: 1.25rem;
+	--text-base: 1rem;
+	--text-base-leading: 1.5rem;
+	/* Off the scale, for the About page's introduction: 17px at the default text size */
+	--text-intro: 1.0625rem;
+	--text-intro-leading: 2rem;
+	--text-lg: 1.125rem;
+	--text-lg-leading: 1.75rem;
+	--text-xl: 1.25rem;
+	--text-2xl: 1.5rem;
+	--text-2xl-leading: 2rem;
+	--text-3xl: 1.875rem;
+	--text-3xl-leading: 2.25rem;
+	--text-4xl: 2.25rem;
+	--text-4xl-leading: 2.5rem;
+	--text-5xl: 3rem;
+	--text-6xl: 3.75rem;
+	--text-7xl: 4.5rem;
+	--text-8xl: 6rem;
+	--leading-relaxed: 1.625;
+
+	/* Display headings in Courier New: tight lines, so a wrapped title reads as one */
+	--leading-display: 1.2;
+	--tracking-display: 0.05em;
+	/*
+	 * The name in the wide header and footer, the titles of the contact, privacy
+	 * and missing pages, and the quote: set wide, the same at every size
+	 */
+	--tracking-title: 0.2rem;
+	/* A post's title on a card, a little more open than a heading */
+	--leading-card-title: 1.3;
+	/*
+	 * The site's name in the home page's hero from 40rem. Courier New sets each
+	 * character 0.6em wide, so with the tracking the name's 18 characters take
+	 * 12.6em. At 7.2vw that is 91% of the screen's width, so the name stays on
+	 * one line between the gutters.
+	 */
+	--text-hero: min(var(--text-7xl), 7.2vw);
+	--tracking-hero: 0.1em;
+
+	/* Layout */
+	/* The column everything below the header lines up on: two 420px cards and their gap */
+	--content-width: 54rem;
+	/* The contact page's narrow column, gutters included: the form, and the support services under it */
+	--form-width: 36rem;
+	/* Room either side of the column on a narrow screen */
+	--page-gutter: 1.25rem;
+
+	/* Motion */
+	--rise-distance: 20px;
+	--rise-slow: 1.5s;
+	--rise-quick: 0.5s;
+	--hover-fade: 150ms;
+	/* How long a button takes to change, as on the Wix site */
+	--button-fade: 0.4s;
+
+	/* The smallest box a finger can reliably hit */
+	--touch-target: 44px;
+	/* Every button's height: above the smallest target, with room for the label */
+	--button-height: 48px;
+}

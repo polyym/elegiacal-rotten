@@ -1,0 +1,35 @@
+/*
+ * Two shared heading styles in the display face. A heading takes one,
+ * `section` for the heading of a part of a page or `card` for a post's title
+ * on a card, then adds its own class for placement:
+ *
+ *   import heading from '@/styles/heading.module.css';
+ *   <h3 className={`${heading.card} ${styles.heading}`}>
+ *
+ * A card title takes its colour from its link.
+ */
+.section {
+	font-family: var(--font-display);
+	font-size: var(--text-2xl);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
+	font-weight: 400;
+	color: var(--colour-pale);
+}
+
+/* A word too long for the card, as with larger text, breaks instead of widening the page */
+.card {
+	font-family: var(--font-display);
+	font-size: var(--text-2xl);
+	line-height: var(--leading-card-title);
+	letter-spacing: var(--tracking-display);
+	font-weight: 400;
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+
+@media (min-width: 40rem) {
+	.section {
+		font-size: var(--text-3xl);
+	}
+}

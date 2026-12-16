@@ -1,0 +1,161 @@
+/* A short form keeps a narrow column on every screen */
+.form {
+	width: 100%;
+	max-width: var(--form-width);
+	margin-inline: auto;
+	padding-inline: var(--page-gutter);
+}
+
+.banner {
+	margin-bottom: 1.5rem;
+	padding: 1rem;
+	text-align: center;
+	border: 1px solid;
+}
+
+.success {
+	border-color: var(--colour-success);
+	background-color: var(--colour-success-panel);
+	color: var(--colour-success-text);
+}
+
+.failure {
+	border-color: var(--colour-error);
+	background-color: var(--colour-error-panel);
+	color: var(--colour-error-text);
+}
+
+.field {
+	margin-bottom: 0.5rem;
+}
+
+/* Always in sight above its field, so the field stays named once it holds text */
+.label {
+	display: block;
+	margin-bottom: 0.5rem;
+	font-size: var(--text-base);
+	line-height: var(--text-base-leading);
+	font-weight: 500;
+	color: var(--colour-pale);
+}
+
+.input,
+.textarea {
+	display: flex;
+	width: 100%;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--colour-field);
+	line-height: var(--text-base-leading);
+}
+
+.input {
+	min-height: var(--button-height);
+}
+
+.textarea {
+	height: 150px;
+	resize: none;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+	color: var(--colour-placeholder);
+}
+
+/* The focus ring stands in for the edge, but a wrong field keeps its red one */
+.input:focus:not(.invalid),
+.textarea:focus:not(.invalid) {
+	border-color: transparent;
+}
+
+/* Only while the message is sending */
+.input:read-only,
+.textarea:read-only {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.invalid {
+	border-color: var(--colour-error);
+}
+
+/*
+ * The light error colour: the bright red reads at under 4.5:1 over the red of
+ * the photograph. The field's red edge stays as the second sign.
+ */
+.error {
+	margin-top: 0.25rem;
+	font-size: var(--text-sm);
+	line-height: var(--text-sm-leading);
+	color: var(--colour-error-text);
+	/*
+	 * Room for one line even while empty, which every error fits at the
+	 * default text size. A press on Send takes the keyboard from the field
+	 * first; were its error to add a line then, Send would move down from
+	 * under the pointer and the press would miss it.
+	 */
+	min-height: var(--text-sm-leading);
+}
+
+.actions {
+	display: flex;
+	justify-content: center;
+}
+
+/* The site's filled button. On a phone it spans the form, under the thumb */
+.send {
+	gap: 0.5rem;
+	width: 100%;
+	white-space: nowrap;
+}
+
+.send[aria-disabled='true'] {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.spinner {
+	width: 1rem;
+	height: 1rem;
+	border: 2px solid currentcolor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.privacy {
+	margin-top: 0.5rem;
+	text-align: center;
+	font-size: var(--text-sm);
+	line-height: var(--text-sm-leading);
+	color: var(--colour-pale);
+}
+
+/* Underlined, so that it reads as a link by more than its colour. The padding makes it tall enough for a thumb. */
+.privacyLink {
+	display: inline-block;
+	padding-block: 0.75rem;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	transition: color var(--hover-fade);
+}
+
+/* Only where a pointer can hover: on a touch screen the state would stay after a tap */
+@media (hover: hover) {
+	.privacyLink:hover {
+		color: var(--colour-white);
+	}
+}
+
+/* From 40rem the button is as wide as its label */
+@media (min-width: 40rem) {
+	.send {
+		width: auto;
+	}
+}

@@ -1,0 +1,14 @@
+/*
+ * The photograph stays still while the whole page scrolls over it, as on the
+ * Wix site, and shows behind the header and footer too, which have no
+ * background of their own. It takes the height of the largest viewport, so on
+ * a phone it neither resizes nor re-crops when the toolbars hide.
+ */
+.backdrop {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100lvh;
+}

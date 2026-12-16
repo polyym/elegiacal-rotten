@@ -1,0 +1,153 @@
+/* The column everything below the header lines up on, with room either side on a narrow screen */
+.column {
+	width: min(var(--content-width), 100% - 2 * var(--page-gutter));
+	margin-inline: auto;
+}
+
+/*
+ * The hero has a minimum height and no fixed one, so it grows with larger
+ * text. On a phone the minimum is low, so the list starts near the first screen.
+ */
+.hero {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-height: 26rem;
+	padding-bottom: 2.5rem;
+}
+
+/*
+ * A dark halo around the letters keeps the pale text readable where the
+ * photograph is bright behind it, as the moon and the sign on the wall are at
+ * some widths
+ */
+.heading {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 2.5rem var(--page-gutter) 0;
+	text-align: center;
+	text-shadow:
+		0 0 2px var(--colour-black),
+		0 0 8px var(--colour-black),
+		0 0 16px var(--colour-black);
+}
+
+/* A wrapped name is balanced, and a word too long for the screen, as with larger text, breaks instead of widening the page */
+.title {
+	font-family: var(--font-display);
+	font-size: var(--text-3xl);
+	line-height: var(--text-3xl-leading);
+	color: var(--colour-pale);
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+
+.tagline {
+	font-size: var(--text-2xl);
+	line-height: var(--text-2xl-leading);
+	color: var(--colour-pale);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-top: 1.75rem;
+}
+
+/* The outlined button has no fill of its own: a dark one keeps its white label readable over the road and the mirror */
+.overPhoto {
+	background-color: color-mix(in srgb, var(--colour-black) 60%, transparent);
+}
+
+/*
+ * Hidden on a phone, where the list below starts with the same two posts
+ * straight after it: the strip would only repeat them.
+ */
+.recent {
+	display: none;
+}
+
+/* As tall as its posts at every width */
+.all {
+	position: relative;
+	isolation: isolate;
+	width: 100%;
+	padding-block: 2.5rem 4rem;
+}
+
+.allPicture {
+	object-position: right top;
+}
+
+@media (min-width: 40rem) {
+	/* Sized in tokens.css to keep the name on one line between the gutters from here up */
+	.title {
+		font-size: var(--text-hero);
+		line-height: var(--leading-display);
+		letter-spacing: var(--tracking-hero);
+	}
+
+	/* The two cards sit side by side from here and read as a feature */
+	.recent {
+		display: block;
+		width: 100%;
+		padding-block: 3.5rem 1rem;
+		background: url('/Images/home_2_ellegiacally_rotten.jpg') 0 0 / cover;
+	}
+}
+
+@media (min-width: 48rem) {
+	.hero {
+		min-height: 700px;
+	}
+
+	/*
+	 * Framed a little above the middle. The moon, 40% of the way down the
+	 * photograph, then sits below the title's letters, not inside them, and
+	 * the top of the wing mirror still shows at the foot.
+	 */
+	.heroPicture {
+		object-position: center 45%;
+	}
+
+	.actions {
+		justify-content: flex-start;
+		margin-top: 15rem;
+	}
+
+	.recent {
+		background-position: 100% 100%;
+	}
+}
+
+@media (min-width: 64rem) {
+	/*
+	 * The photograph is drawn 4/3 as tall as the screen is wide, so its moon
+	 * is 53.07vw down it. Moving it up by that, less 15px, keeps the moon just
+	 * above the title. On a wider screen the moon and the mirror are too far
+	 * apart to show both, so from about 1,420px 62% frames it lower: more of
+	 * the mirror shows and the moon rises to the top edge, then out of sight.
+	 *
+	 * Two limits keep the frame from going too low. The white bar of the sign
+	 * on the wall, 69.6vw down the photograph, stays at least 179px below the
+	 * hero's top: 20px under the tagline at the default text size. That raises
+	 * the frame a little from about 1,950px, so on the widest screens the
+	 * mirror drops out of sight. 100% stops the frame from running past the
+	 * foot of the photograph.
+	 */
+	.heroPicture {
+		object-position: center max(100%, 179px - 69.6vw, min(62%, 15px - 53.07vw));
+	}
+}
+
+/* Forced colours keep pictures. The forced focus ring and edges need the theme's own background behind them */
+@media (forced-colors: active) {
+	.recent {
+		background-image: none;
+	}
+}

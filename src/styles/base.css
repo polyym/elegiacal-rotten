@@ -1,0 +1,199 @@
+/*
+ * Rules for the whole page: a small reset, the body, the skip link, focus
+ * rings and the entrance animation. Everything else lives in the CSS module
+ * beside its component.
+ */
+
+*,
+::before,
+::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	border: 0 solid;
+	/* Android's grey box over a tapped link or button would cover the site's own states */
+	-webkit-tap-highlight-color: transparent;
+}
+
+html {
+	line-height: 1.5;
+	/* iPhone Safari reads only this form. The build keeps it because the browserslist in package.json names iOS Safari */
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	tab-size: 4;
+	scroll-behavior: smooth;
+	/*
+	 * Scrolling to a focused element or a #part stops short of the edge, so the
+	 * focus ring stays in view. The larger end leaves room below a tall field
+	 * such as the message box: Chrome scrolls a text box only far enough to
+	 * show the line with the caret.
+	 */
+	scroll-padding-block: 1rem 8rem;
+}
+
+body {
+	background-color: var(--colour-page);
+	color: var(--colour-text);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+a {
+	color: inherit;
+	text-decoration: inherit;
+}
+
+img,
+svg,
+video {
+	display: block;
+	vertical-align: middle;
+}
+
+img,
+video {
+	max-width: 100%;
+	height: auto;
+}
+
+ol,
+ul,
+menu {
+	list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	letter-spacing: inherit;
+	color: inherit;
+	background-color: transparent;
+	border-radius: 0;
+}
+
+/*
+ * Safari on iPhone and iPad zooms in on a field whose text is under 16px. Set
+ * once here, so that a field added later cannot miss it; a component must not
+ * set a smaller size.
+ */
+input,
+select,
+textarea {
+	font-size: max(1rem, 16px);
+}
+
+button {
+	cursor: pointer;
+}
+
+::placeholder {
+	opacity: 1;
+	color: color-mix(in oklab, currentcolor 50%, transparent);
+}
+
+[hidden]:where(:not([hidden='until-found'])) {
+	display: none !important;
+}
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border-width: 0;
+}
+
+/* Off screen until a keyboard user tabs to it */
+.skip-link {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	z-index: 50;
+	transform: translateY(-200%);
+	background-color: var(--colour-white);
+	padding: 0.5rem 1rem;
+	color: var(--colour-black);
+	transition: transform 0.2s;
+}
+
+.skip-link:focus {
+	transform: none;
+}
+
+:focus-visible {
+	outline: 2px solid var(--colour-pale);
+	outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+	border-radius: 0.125rem;
+}
+
+/*
+ * The main region, or a part of a page that a link leads to, takes focus
+ * without showing a ring: neither is a control
+ */
+[tabindex='-1']:focus {
+	outline: none;
+}
+
+/*
+ * Content rises into place as the page opens. Written here rather than in a
+ * module so that every page shares one animation.
+ */
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(var(--rise-distance));
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.rise {
+	animation: rise var(--rise-slow) ease-in-out both;
+}
+
+.rise-quick {
+	animation-duration: var(--rise-quick);
+}
+
+/*
+ * Each movement that only decorates is switched off on its own. The sending
+ * spinner keeps turning: it says that something is happening.
+ */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.rise {
+		animation: none;
+	}
+
+	.skip-link {
+		transition: none;
+	}
+}

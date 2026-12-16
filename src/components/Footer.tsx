@@ -1,39 +1,47 @@
 import type { JSX } from 'react';
 import Link from 'next/link';
-import { SITE_CONFIG } from '@/config/site';
+import { AUTHOR, COPYRIGHT_YEAR, FOOTER_ITEMS, SITE_NAME, SOURCE_URL } from '@/lib/site';
+import styles from './Footer.module.css';
 
 /**
- * Site footer component with copyright and links.
+ * The foot of every page: the name, a link to each page and to the support
+ * services, and the copyright notice. The year is the one the writing was
+ * first published, as on the Wix site, so it stays the same from build to build.
  */
 export function Footer(): JSX.Element {
-  const currentYear = new Date().getFullYear();
-
-  return (
-    <footer className="my-1 border-y-2 border-[#181818] py-1">
-      <div className="my-2 border-y-2 border-[#0A0A0A]">
-        <div className="flex flex-col gap-2 px-[60px] py-10">
-          <div className="flex flex-col items-center justify-center gap-7">
-            <Link href="/">
-              <span className="font-mono text-2xl leading-relaxed tracking-[0.2rem] text-[#b7b9b8]">
-                {SITE_CONFIG.name}
-              </span>
-            </Link>
-            <p className="py-3 font-mono leading-relaxed text-[#b7b9b8]">
-              <small>
-                &copy;{currentYear} by {SITE_CONFIG.name}; Necrosis.{' '}
-                <Link
-                  href="https://github.com/polyym/elegiacal-rotten-new"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-[#dee5e3]"
-                >
-                  View source
-                </Link>
-              </small>
-            </p>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
+	return (
+		<footer className={styles.footer}>
+			<div className={styles.frame}>
+				<div className={styles.content}>
+					<Link href="/" className={styles.name}>
+						{SITE_NAME}
+					</Link>
+					<nav aria-label="Footer">
+						<ul className={styles.links}>
+							{FOOTER_ITEMS.map((item) => (
+								<li key={item.href}>
+									<Link href={item.href} className={styles.link}>
+										{item.label}
+									</Link>
+								</li>
+							))}
+						</ul>
+					</nav>
+					<p className={styles.credit}>
+						<small>
+							&copy;{COPYRIGHT_YEAR} by {SITE_NAME}; {AUTHOR.name}.{' '}
+							<a
+								href={SOURCE_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+								className={styles.source}
+							>
+								View source<span className="visually-hidden"> (opens in a new tab)</span>
+							</a>
+						</small>
+					</p>
+				</div>
+			</div>
+		</footer>
+	);
 }

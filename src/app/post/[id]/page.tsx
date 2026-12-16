@@ -1,201 +1,173 @@
 import type { Metadata } from 'next';
 import type { JSX } from 'react';
-import Script from 'next/script';
-import Image from 'next/image';
+import type { PostLinkItem } from '@/components/PostLinks';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getPostById, getAllPosts } from '@/data';
-import { RecentPosts } from '@/components/PostList';
-import { SITE_CONFIG } from '@/config/site';
+import { Byline } from '@/components/Byline';
+import { FixedBackdrop } from '@/components/FixedBackdrop';
+import { PostLinks } from '@/components/PostLinks';
+import { PostList } from '@/components/PostList';
+import { ShareButton } from '@/components/ShareButton';
+import { pageMetadata } from '@/lib/metadata';
+import { formatPublishedOn, partName, postPath } from '@/lib/post-format';
+import {
+	getAdjacentPosts,
+	getListLinks,
+	getPost,
+	getPosts,
+	getRecentPosts,
+	getSeriesParts,
+	shouldShowKind
+} from '@/lib/posts';
+import { SITE_URL } from '@/lib/site';
+import heading from '@/styles/heading.module.css';
+import styles from './page.module.css';
 
 interface PostPageProps {
-  readonly params: Promise<{ id: string }>;
+	readonly params: Promise<{ id: string }>;
 }
+
+// Only real posts get a page; any other number is the missing page
+export const dynamicParams = false;
 
 export function generateStaticParams(): { id: string }[] {
-  const posts = getAllPosts();
-  return posts.map((post) => ({
-    id: post.id,
-  }));
+	return getPosts().map((post) => ({ id: String(post.id) }));
 }
 
-export async function generateMetadata({
-  params,
-}: PostPageProps): Promise<Metadata> {
-  const { id } = await params;
-  const post = getPostById(id);
-
-  if (!post) {
-    return {
-      title: 'Post Not Found',
-    };
-  }
-
-  return {
-    title: post.title,
-    description: post.description,
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: 'article',
-      publishedTime: post.publishedAt,
-      authors: [post.author.name],
-      images: [post.coverImageUrl],
-    },
-  };
+export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
+	const { id } = await params;
+	const post = getPost(Number(id));
+	if (post === undefined) {
+		return {};
+	}
+	return pageMetadata({
+		title: post.title,
+		description: post.excerpt,
+		path: postPath(post.id),
+		image: post.cover,
+		publishedOn: post.publishedOn,
+		...(post.updatedOn !== undefined && { updatedOn: post.updatedOn })
+	});
 }
 
-export default async function PostPage({
-  params,
-}: PostPageProps): Promise<JSX.Element> {
-  const { id } = await params;
-  const post = getPostById(id);
+export default async function PostPage({ params }: PostPageProps): Promise<JSX.Element> {
+	const { id } = await params;
+	const post = getPost(Number(id));
+	if (post === undefined) {
+		notFound();
+	}
+	const { previous, next } = getAdjacentPosts(post.id);
+	const adjacent: PostLinkItem[] = [
+		...(previous === undefined
+			? []
+			: [{ post: previous, label: 'Previous', rel: 'prev' as const }]),
+		...(next === undefined ? [] : [{ post: next, label: 'Next', rel: 'next' as const }])
+	];
+	const recent = getRecentPosts(post.id);
 
-  if (!post) {
-    notFound();
-  }
+	return (
+		<div className={styles.content}>
+			{/*
+			 * Inside the page's one element. Next.js opens a new page at the top,
+			 * then checks that the top of the page's own elements clears the scroll
+			 * padding. A fixed element beside this one sits at the very top and
+			 * fails that check, and Next.js would then scroll on, to the content
+			 */}
+			<FixedBackdrop />
 
-  const articleJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': post.type === 'poem' ? 'CreativeWork' : 'Article',
-    headline: post.title,
-    description: post.description,
-    datePublished: post.publishedAt,
-    author: {
-      '@type': 'Person',
-      name: post.author.name,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `${SITE_CONFIG.url}/post/${post.id}`,
-    },
-    image: `${SITE_CONFIG.url}${post.coverImageUrl}`,
-  };
+			<nav aria-label="Posts">
+				<ul className={styles.sectionLinks}>
+					{getListLinks().map((link) => (
+						<li key={link.href}>
+							<Link href={link.href} className={styles.sectionLink}>
+								{link.label}
+							</Link>
+						</li>
+					))}
+				</ul>
+			</nav>
 
-  return (
-    <div className="relative h-screen overflow-y-auto">
-      <Script
-        id="article-json-ld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-      />
-      {/* Background */}
-      <div
-        className="fixed top-0 left-0 z-[-1] h-full w-full bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/images/post_ellegiacally_rotten.jpg')",
-        }}
-        aria-hidden="true"
-      />
+			<article className={styles.article}>
+				<header>
+					<Byline post={post} className={styles.byline} hasName />
 
-      {/* Content */}
-      <div
-        className="absolute inset-0 flex flex-col justify-between overflow-y-auto md:my-32"
-        style={{
-          scrollbarWidth: 'thin',
-          scrollbarColor: 'transparent transparent',
-        }}
-      >
-        {/* Navigation */}
-        <nav
-          className="mx-auto flex flex-col items-center justify-between sm:flex-row"
-          aria-label="Content categories"
-        >
-          <ul className="mt-4 mb-2 flex space-x-4 sm:mb-0">
-            <li>
-              <Link
-                href="/"
-                className="text-white transition-colors hover:text-red-400"
-              >
-                All Posts
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/poems"
-                className="text-white transition-colors hover:text-red-400"
-              >
-                Poems
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/short-stories"
-                className="text-white transition-colors hover:text-red-400"
-              >
-                Short Stories
-              </Link>
-            </li>
-          </ul>
-        </nav>
+					<h1 className={styles.title}>{post.title}</h1>
 
-        {/* Post Content */}
-        <article className="my-8 w-full gap-2 px-4 text-[#dee5e3] md:mx-auto md:w-[900px]">
-          {/* Author Info */}
-          <header className="my-10 flex flex-row flex-wrap items-center gap-3">
-            <Image
-              className="rounded-full"
-              src={post.author.imageUrl}
-              alt={`${post.author.name}'s profile picture`}
-              width={50}
-              height={50}
-            />
-            <span className="text-md font-sans">{post.author.name}</span>
-            <span
-              className="h-[5px] w-[5px] rounded-full bg-[#dee5e3]"
-              aria-hidden="true"
-            />
-            <time dateTime={post.publishedAt} className="font-sans">
-              {post.publishedAt}
-            </time>
-            <span
-              className="h-[5px] w-[5px] rounded-full bg-[#dee5e3]"
-              aria-hidden="true"
-            />
-            <span className="font-sans">{post.readTimeMinutes} min read</span>
-          </header>
+					{post.updatedOn === undefined ? null : (
+						<p className={styles.updated}>
+							Updated <time dateTime={post.updatedOn}>{formatPublishedOn(post.updatedOn)}</time>
+						</p>
+					)}
 
-          {/* Title and Content */}
-          <div className="flex flex-col items-center justify-start gap-4 pb-10">
-            <h1
-              className="flex text-3xl leading-relaxed tracking-[0.2rem] md:mr-auto md:ml-10 md:text-5xl"
-              style={{ fontFamily: 'courier new' }}
-            >
-              {post.title}
-            </h1>
-            <div
-              className="mt-10 text-lg leading-relaxed"
-              style={{ whiteSpace: 'pre-line' }}
-            >
-              {post.content}
-            </div>
-          </div>
+					{/* Before the poem, so that a reader who starts in the middle of a series finds its start */}
+					{post.series === undefined ? null : (
+						<nav className={styles.series} aria-labelledby="series-name">
+							<p className={styles.seriesName}>
+								<span id="series-name">{post.series.name}</span>:
+							</p>
+							<ol className={styles.parts}>
+								{getSeriesParts(post).map((part) => {
+									const name = partName(part.series.part);
+									return (
+										<li key={part.id} className={styles.part}>
+											{part.id === post.id ? (
+												<span aria-current="page" className={styles.currentPart}>
+													{name}
+												</span>
+											) : (
+												<Link href={postPath(part.id)} className={styles.partLink}>
+													{name}
+												</Link>
+											)}
+										</li>
+									);
+								})}
+							</ol>
+						</nav>
+					)}
+				</header>
 
-          {/* Related Posts */}
-          <section aria-labelledby="related-posts-heading">
-            <div className="mx-auto flex justify-between max-md:my-3">
-              <h2 id="related-posts-heading" className="sr-only">
-                Related Posts
-              </h2>
-              <Link href="/" className="transition-colors hover:text-red-400">
-                Recent Posts
-              </Link>
-              <Link href="/" className="transition-colors hover:text-red-400">
-                See All
-              </Link>
-            </div>
+				<div className={styles.text}>{post.body}</div>
 
-            <div className="max-md:relative">
-              <RecentPosts />
-            </div>
-          </section>
-        </article>
-      </div>
-    </div>
-  );
+				<footer className={styles.end}>
+					<p>
+						Did this {post.kind} stay with you?{' '}
+						<Link href="/support" className={styles.inlineLink}>
+							Write to me
+						</Link>
+						.
+					</p>
+					<ShareButton title={post.title} url={new URL(postPath(post.id), SITE_URL).href} />
+				</footer>
+			</article>
+
+			{adjacent.length === 0 ? null : (
+				<nav className={styles.adjacent} aria-label="Previous and next posts">
+					<PostLinks items={adjacent} layout="pair" />
+				</nav>
+			)}
+
+			<section className={styles.recent} aria-labelledby="recent-heading">
+				<div className={styles.recentBar}>
+					<h2 id="recent-heading" className={heading.section}>
+						Recent Posts
+					</h2>
+					<Link href="/#posts" className={styles.seeAll}>
+						See All
+					</Link>
+				</div>
+				{/*
+				 * Both are built and one is hidden at each width, so that a
+				 * screen reader meets the posts once: compact rows on a
+				 * phone, where two tall cards would take more than a screen
+				 */}
+				<div className={styles.recentRows}>
+					<PostLinks items={recent.map((recentPost) => ({ post: recentPost }))} layout="list" />
+				</div>
+				<div className={styles.recentCards}>
+					<PostList posts={recent} variant="card" shouldShowKind={shouldShowKind()} />
+				</div>
+			</section>
+		</div>
+	);
 }

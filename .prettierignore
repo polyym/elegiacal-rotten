@@ -1,0 +1,9 @@
+.next/
+out/
+.netlify/
+public/
+test-results/
+playwright-report/
+package-lock.json
+next-env.d.ts
+*.module.d.css.ts

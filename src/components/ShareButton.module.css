@@ -1,0 +1,24 @@
+/* The button, with its notice beside it, or under it when the row is too narrow */
+.share {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1rem;
+}
+
+/* The shared button's height and padding make it at least 48 by 48 */
+.button {
+	gap: 0.5rem;
+}
+
+.icon {
+	flex-shrink: 0;
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+.status {
+	font-size: var(--text-sm);
+	line-height: var(--text-sm-leading);
+	color: var(--colour-pale);
+}

@@ -1,13 +1,12 @@
 import type { MetadataRoute } from 'next';
-import { SITE_CONFIG } from '@/config/site';
+import { SITE_URL } from '@/lib/site';
+
+// Written once when the site is built, as a file
+export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: '/api/',
-    },
-    sitemap: `${SITE_CONFIG.url}/sitemap.xml`,
-  };
+	return {
+		rules: { userAgent: '*', allow: '/', disallow: '/api/' },
+		sitemap: `${SITE_URL}/sitemap.xml`
+	};
 }

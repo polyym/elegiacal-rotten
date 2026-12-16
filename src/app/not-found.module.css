@@ -1,0 +1,103 @@
+.page {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 70dvh;
+	padding: 4rem var(--page-gutter);
+}
+
+.code,
+.title {
+	margin-bottom: 1rem;
+	font-family: var(--font-display);
+	color: var(--colour-pale);
+}
+
+.code {
+	font-size: var(--text-6xl);
+	line-height: 1;
+	letter-spacing: 0.3rem;
+}
+
+.title {
+	margin-bottom: 2rem;
+	font-size: var(--text-2xl);
+	line-height: var(--text-2xl-leading);
+	letter-spacing: var(--tracking-title);
+}
+
+.text {
+	max-width: 28rem;
+	margin-bottom: 2rem;
+	text-align: center;
+	font-size: var(--text-lg);
+	line-height: var(--text-lg-leading);
+	/* The pale colour: the footer's grey fell under 4.5:1 over the bright streak in the photograph */
+	color: var(--colour-pale);
+}
+
+.poems {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	max-width: 36rem;
+	margin-top: 3.5rem;
+}
+
+.poemsTitle {
+	margin-bottom: 1rem;
+	font-family: var(--font-display);
+	font-size: var(--text-xl);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
+	color: var(--colour-pale);
+}
+
+.poemList {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	text-align: center;
+	text-wrap: balance;
+}
+
+/* Each title is a target 44px tall at the least, so a finger can pick one from the list */
+.poemLink {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--touch-target);
+	padding-block: 0.25rem;
+	font-family: var(--font-display);
+	line-height: var(--leading-display);
+	color: var(--colour-footer);
+	text-decoration: underline;
+	text-decoration-color: var(--colour-muted);
+	text-underline-offset: 0.25em;
+	transition:
+		color var(--hover-fade),
+		text-decoration-color var(--hover-fade);
+}
+
+/* Only where a pointer can hover: on a touch screen the state would stay after a tap */
+@media (hover: hover) {
+	.poemLink:hover {
+		color: var(--colour-pale);
+		text-decoration-color: currentcolor;
+	}
+}
+
+@media (min-width: 48rem) {
+	.code {
+		font-size: var(--text-8xl);
+	}
+
+	.title {
+		font-size: var(--text-3xl);
+		line-height: var(--text-3xl-leading);
+	}
+}

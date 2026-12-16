@@ -1,77 +1,27 @@
 import type { MetadataRoute } from 'next';
-import { getAllPosts, getRecentPosts } from '@/data';
-import { SITE_CONFIG } from '@/config/site';
+import { postPath } from '@/lib/post-format';
+import { getPosts, getSections } from '@/lib/posts';
+import { SITE_URL } from '@/lib/site';
 
-/**
- * Parses a human-readable date string (e.g., 'Jan 6, 2026') into a Date object.
- */
-function parsePublishedDate(dateString: string): Date {
-  const parsed = new Date(dateString);
-  return isNaN(parsed.getTime()) ? new Date() : parsed;
-}
+// Written once when the site is built, as a file
+export const dynamic = 'force-static';
 
-/**
- * Gets the most recent content modification date for listing pages.
- */
-function getLatestContentDate(): Date {
-  const recentPosts = getRecentPosts(1);
-  if (recentPosts.length > 0 && recentPosts[0]) {
-    return parsePublishedDate(recentPosts[0].publishedAt);
-  }
-  return new Date();
-}
-
+/** Lists every page for search engines. A list carries the day its newest post appeared; a post, the day it last changed. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = SITE_CONFIG.url;
-  const posts = getAllPosts();
-  const latestContentDate = getLatestContentDate();
+	const posts = getPosts();
+	return [
+		entry('/', posts[0]?.publishedOn),
+		...getSections().map((section) =>
+			entry(`/${section.slug}`, getPosts(section.kind)[0]?.publishedOn)
+		),
+		entry('/about'),
+		entry('/quote'),
+		entry('/support'),
+		entry('/privacy'),
+		...posts.map((post) => entry(postPath(post.id), post.updatedOn ?? post.publishedOn))
+	];
+}
 
-  // Static pages that update when content changes
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: latestContentDate,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/poems`,
-      lastModified: latestContentDate,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/short-stories`,
-      lastModified: latestContentDate,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date('2024-01-01'),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/quote`,
-      lastModified: new Date('2024-01-01'),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/support`,
-      lastModified: new Date('2024-01-01'),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-  ];
-
-  const postPages: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${baseUrl}/post/${post.id}`,
-    lastModified: parsePublishedDate(post.publishedAt),
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }));
-
-  return [...staticPages, ...postPages];
+function entry(path: string, lastModified?: string): MetadataRoute.Sitemap[number] {
+	return { url: `${SITE_URL}${path}`, ...(lastModified !== undefined && { lastModified }) };
 }

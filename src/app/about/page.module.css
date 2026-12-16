@@ -1,0 +1,219 @@
+.intro {
+	position: relative;
+	width: 100%;
+}
+
+/*
+ * Both photographs show whole, on one ground of black: the sky above the name
+ * below 64rem and beside it from there. Each track can shrink below the
+ * longest word in it, so the name wraps instead of widening the page.
+ */
+.introRow {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	margin-inline: 1.75rem;
+	background-color: var(--colour-black);
+}
+
+/* As wide as its column, and as tall as its own shape makes it */
+.figureImage {
+	width: 100%;
+}
+
+.panel {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 22rem;
+	padding: 2rem 1rem 3rem;
+	text-align: center;
+	font-family: var(--font-display);
+	font-weight: 500;
+	/* The whole hand, as large as fits the panel. Its own black edge meets the row's */
+	background: url('/Images/about_2_ellegiacally_rotten.jpg') right center / contain no-repeat;
+}
+
+/* A word too long for the screen, as with larger text, breaks instead of widening the page */
+.name {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-size: var(--text-3xl);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
+	color: var(--colour-pale);
+	overflow-wrap: anywhere;
+}
+
+.tagline {
+	margin-block: 1rem;
+	font-family: var(--font-sans);
+	font-size: var(--text-lg);
+	line-height: var(--text-lg-leading);
+	color: var(--colour-pale);
+}
+
+.description {
+	position: relative;
+	width: 300px;
+	max-width: 100%;
+	font-family: var(--font-sans);
+	color: var(--colour-pale);
+	text-wrap: balance;
+}
+
+.story {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	width: 100%;
+}
+
+.storyPicture {
+	object-position: right top;
+}
+
+/* The headings and the passages share one left edge */
+.storyInner {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	width: 100%;
+	margin-block: 2rem;
+	padding-inline: var(--page-gutter);
+}
+
+.storyHeading {
+	font-family: var(--font-display);
+	font-size: var(--text-3xl);
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
+	color: var(--colour-pale);
+}
+
+.storyTitle {
+	padding-top: 0.75rem;
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+	line-height: var(--text-lg-leading);
+	font-weight: 700;
+	color: var(--colour-pale);
+}
+
+.passage {
+	margin-block: 1rem;
+	color: var(--colour-pale);
+}
+
+/* Prose reads from a straight left edge, at a line length the eye can follow */
+.line {
+	max-width: 65ch;
+	text-align: start;
+}
+
+/* The lines outside the opening passage carry their own size */
+.passage,
+.aside {
+	font-size: var(--text-lg);
+	line-height: var(--leading-relaxed);
+}
+
+.spaced {
+	padding-top: 1rem;
+}
+
+.wordsRow {
+	margin-block: 70px;
+}
+
+@media (min-width: 40rem) {
+	.passage,
+	.aside {
+		letter-spacing: 0.1rem;
+	}
+}
+
+@media (min-width: 48rem) {
+	.intro {
+		padding-bottom: 6rem;
+	}
+
+	.introRow {
+		margin-inline: 70px;
+	}
+
+	.panel {
+		min-height: 28rem;
+		padding-block: 4rem;
+	}
+
+	.name {
+		font-size: var(--text-5xl);
+	}
+
+	.tagline {
+		margin-block: 2rem;
+		font-size: var(--text-2xl);
+		line-height: var(--text-2xl-leading);
+	}
+
+	.description {
+		width: auto;
+		margin-inline: 2.5rem;
+		font-size: var(--text-intro);
+		line-height: var(--text-intro-leading);
+	}
+
+	.storyInner {
+		max-width: calc(var(--content-width) + 2 * var(--page-gutter));
+		margin: 8rem auto;
+	}
+
+	.storyHeading {
+		font-size: var(--text-5xl);
+	}
+
+	.storyTitle {
+		font-size: var(--text-2xl);
+		line-height: var(--text-2xl-leading);
+	}
+
+	.passage {
+		margin-block: 1.75rem;
+	}
+}
+
+/*
+ * The sky stands in the middle of the row's height. Its margin keeps black
+ * above and below it at every width, so the row never ends a few pixels
+ * from the picture's edge.
+ */
+@media (min-width: 64rem) {
+	.introRow {
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		align-items: center;
+	}
+
+	.figureImage {
+		margin-block: 4rem;
+	}
+
+	.panel {
+		align-self: stretch;
+	}
+}
+
+/* A wide panel has room for a larger name */
+@media (min-width: 80rem) {
+	.name {
+		font-size: var(--text-6xl);
+	}
+}
+
+/* Forced colours keep pictures. The forced focus ring and edges need the theme's own background behind them */
+@media (forced-colors: active) {
+	.panel {
+		background-image: none;
+	}
+}

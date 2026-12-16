@@ -1,91 +1,51 @@
 import type { JSX } from 'react';
-import Image from 'next/image';
+import type { Post } from '@/lib/posts';
 import Link from 'next/link';
-import type { PoemCardProps } from '@/types/content';
+import { KIND_LABELS, postPath } from '@/lib/post-format';
+import { POST_BACKGROUND } from '@/lib/site';
+import heading from '@/styles/heading.module.css';
+import { Backdrop } from './Backdrop';
+import { Byline } from './Byline';
+import styles from './PoemCard.module.css';
+
+interface PoemCardProps {
+	readonly post: Post;
+	/** Name the post's kind under the rule */
+	readonly shouldShowKind: boolean;
+}
 
 /**
- * Card component displaying a poem with side-by-side image and details.
+ * A post's whole cover beside a panel with its title. The panel is the link;
+ * the cover stacks above it below 48rem.
  */
-export function PoemCard({
-  imageUrl,
-  id,
-  date,
-  readTime,
-  title,
-  type,
-  description,
-  author,
-}: PoemCardProps): JSX.Element {
-  return (
-    <article className="m-2 flex w-full justify-center px-2 py-5">
-      <div className="md:mx-8 md:flex md:max-w-5xl">
-        {/* Cover Image */}
-        <div className="lg:w-1/2">
-          <div
-            className="h-80 bg-cover md:h-[420px] md:w-[430px]"
-            style={{ backgroundImage: `url(${imageUrl})` }}
-            role="img"
-            aria-label={`Cover image for ${title}`}
-          />
-        </div>
-
-        {/* Details Panel */}
-        <div
-          className="relative h-[420px] w-[400px] bg-cover bg-center p-2 max-md:w-[350px]"
-          style={{
-            backgroundImage: "url('/images/post_ellegiacally_rotten.jpg')",
-          }}
-        >
-          <div className="flex w-full flex-col">
-            {/* Author Avatar */}
-            <div className="mx-4 my-3 ml-4 flex justify-start">
-              <Image
-                className="rounded-full"
-                src={author.imageUrl}
-                alt={`${author.name}'s profile picture`}
-                width={50}
-                height={50}
-              />
-            </div>
-
-            {/* Date and Read Time */}
-            <div className="mx-4 -mt-[40px] ml-[80px] flex items-center justify-start">
-              <span className="font-sans text-xs text-[#dee5e3]">{date}</span>
-              <span className="ml-1 h-[5px] w-[5px] rounded-full bg-[#dee5e3]" />
-              <span className="ml-1 font-sans text-xs text-[#dee5e3]">
-                {readTime} read
-              </span>
-            </div>
-
-            {/* Title */}
-            <div className="mx-4 flex justify-start p-5">
-              <Link
-                className="text-2xl font-semibold text-[#cdc8c8] hover:text-[#636565c2]"
-                href={`/post/${id}`}
-                style={{ fontFamily: 'courier new' }}
-              >
-                {title}
-              </Link>
-            </div>
-
-            {/* Description */}
-            <Link
-              className="text-md ml-7 leading-relaxed tracking-[0.1rem] text-[#727171]"
-              href={`/post/${id}`}
-            >
-              {description}
-            </Link>
-
-            {/* Divider */}
-            <div className="absolute -right-4 bottom-[40px] left-4 flex border-t-[0.2px] border-[#dee5e3] max-md:w-[331px] md:w-[370px]" />
-
-            {/* Type Badge */}
-            <div className="absolute bottom-3 mx-4 flex flex-row items-center">
-              <p className="text-[#dee5e3]">{type}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-  );
+export function PoemCard({ post, shouldShowKind }: PoemCardProps): JSX.Element {
+	return (
+		<article className={styles.card}>
+			<div className={styles.cover}>
+				{/* As wide as the column below 48rem, then half of it, at most 432px */}
+				<Backdrop src={post.cover} sizes="(min-width: 48rem) 432px, calc(100vw - 2.5rem)" isWhole />
+			</div>
+			<div className={styles.details}>
+				{/*
+				 * The 3:2 photograph covers the panel, so it is drawn as wide as the
+				 * panel or 1.5 times as wide as the panel is tall, whichever is more.
+				 * At the default text size the panel is 420px tall from 48rem and at
+				 * most 432px wide, so that is 630px. Below 48rem it is as wide as the
+				 * column and as tall as its text, and the photograph is drawn between
+				 * about 280px and 730px wide.
+				 */}
+				<Backdrop src={POST_BACKGROUND} sizes="630px" />
+				<Byline post={post} className={styles.byline} />
+				<h3 className={`${heading.card} ${styles.heading}`}>
+					<Link href={postPath(post.id)} className={styles.title}>
+						{post.title}
+					</Link>
+				</h3>
+				<div className={styles.foot}>
+					<div className={styles.rule} aria-hidden="true" />
+					{shouldShowKind && <p className={styles.kind}>{KIND_LABELS[post.kind]}</p>}
+				</div>
+			</div>
+		</article>
+	);
 }

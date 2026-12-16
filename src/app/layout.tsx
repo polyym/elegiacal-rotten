@@ -1,114 +1,67 @@
 import type { Metadata, Viewport } from 'next';
-import type { ReactNode } from 'react';
-import Script from 'next/script';
-import { Inter } from 'next/font/google';
-import './globals.css';
-import { ThemeProvider } from '@/components/theme-provider';
-import { Navbar } from '@/components/Navbar';
+import type { JSX, ReactNode } from 'react';
+import { Raleway } from 'next/font/google';
 import { Footer } from '@/components/Footer';
-import { SITE_CONFIG } from '@/config/site';
+import { Navbar } from '@/components/Navbar';
+import { RouteFocus } from '@/components/RouteFocus';
+import {
+	AUTHOR,
+	HOME_TITLE,
+	LOGO,
+	MAIN_ID,
+	SITE_DESCRIPTION,
+	SITE_NAME,
+	SITE_URL
+} from '@/lib/site';
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import styles from './layout.module.css';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE_CONFIG.name,
-  description: SITE_CONFIG.description,
-  url: SITE_CONFIG.url,
-  publisher: {
-    '@type': 'Person',
-    name: 'Necrosis',
-  },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `${SITE_CONFIG.url}/search?q={search_term_string}`,
-    },
-    'query-input': 'required name=search_term_string',
-  },
-};
-
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
+// next/font downloads the font when the site is built and serves it from
+// this site, so a visit makes no request to Google. Only the About page has
+// italics, so it loads them itself
+const raleway = Raleway({
+	subsets: ['latin'],
+	display: 'swap',
+	variable: '--font-raleway'
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: `${SITE_CONFIG.description} | ${SITE_CONFIG.name}`,
-    template: `%s | ${SITE_CONFIG.name}`,
-  },
-  description: SITE_CONFIG.description,
-  keywords: [
-    'poetry',
-    'poems',
-    'literature',
-    'creative writing',
-    'short stories',
-  ],
-  authors: [{ name: 'Necrosis' }],
-  creator: 'Necrosis',
-  metadataBase: new URL(SITE_CONFIG.url),
-  openGraph: {
-    type: 'website',
-    locale: 'en_GB',
-    siteName: SITE_CONFIG.name,
-    title: SITE_CONFIG.name,
-    description: SITE_CONFIG.description,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: SITE_CONFIG.name,
-    description: SITE_CONFIG.description,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  icons: {
-    icon: '/favicon.ico',
-    apple: '/images/ellegiacally_rotten_favicon.ico',
-  },
+	metadataBase: new URL(SITE_URL),
+	title: {
+		// The home page sets no title of its own, so it takes this one, which names the site already
+		default: HOME_TITLE,
+		template: `%s | ${SITE_NAME}`
+	},
+	description: SITE_DESCRIPTION,
+	authors: [{ name: AUTHOR.name }],
+	creator: AUTHOR.name,
+	icons: { icon: '/favicon.ico', apple: LOGO }
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#181818' },
-  ],
-  width: 'device-width',
-  initialScale: 1,
+	themeColor: '#181818',
+	colorScheme: 'dark'
 };
 
 interface RootLayoutProps {
-  readonly children: ReactNode;
+	readonly children: ReactNode;
 }
 
-export default function RootLayout({ children }: RootLayoutProps): ReactNode {
-  return (
-    <html lang="en-GB" suppressHydrationWarning>
-      <head>
-        <Script
-          id="json-ld"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
-      <body className={inter.className} suppressHydrationWarning>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <a href="#main-content" className="skip-link">
-            Skip to content
-          </a>
-          <Navbar />
-          <main id="main-content">{children}</main>
-          <Footer />
-        </ThemeProvider>
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
+	return (
+		<html lang="en-GB" className={raleway.variable} data-scroll-behavior="smooth">
+			<body>
+				<a href={`#${MAIN_ID}`} className="skip-link">
+					Skip to content
+				</a>
+				<Navbar />
+				<RouteFocus />
+				<main id={MAIN_ID} tabIndex={-1} className={styles.main}>
+					{children}
+				</main>
+				<Footer />
+			</body>
+		</html>
+	);
 }

@@ -1,0 +1,45 @@
+.page {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 100dvh;
+	padding-inline: 1rem;
+	text-align: center;
+	background-color: var(--colour-menu);
+}
+
+/* A word too long for the screen, as with larger text, breaks instead of widening the page */
+.title {
+	margin-bottom: 1rem;
+	font-family: var(--font-display);
+	font-size: var(--text-4xl);
+	line-height: var(--text-4xl-leading);
+	color: var(--colour-pale);
+	overflow-wrap: anywhere;
+}
+
+.text {
+	margin-bottom: 2rem;
+	font-size: var(--text-lg);
+	line-height: var(--text-lg-leading);
+	color: var(--colour-footer);
+}
+
+.actions {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+@media (min-width: 40rem) {
+	.title {
+		font-size: var(--text-6xl);
+		line-height: 1;
+	}
+
+	.actions {
+		flex-direction: row;
+		justify-content: center;
+	}
+}
